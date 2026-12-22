@@ -141,7 +141,7 @@ Shortcuts used in Miso: `Tab`/`Enter` on hotspots, `Esc` closes top dialog/light
 
 ## 6. QA summary
 
-Tested in headless Chrome (desktop 1440, laptop 1280, tablet 768, mobile 390/360, RTL Persian) and in a real WordPress 6.9 install on PHP 8.4 with SQLite. Details, evidence and known limits: [`docs/QA-REPORT.md`](docs/QA-REPORT.md).
+Tested in headless Chrome (desktop 1440, laptop 1280, tablet 768, mobile 390/360, RTL Persian) and in a real WordPress 7.2 install on PHP 8.4 with SQLite. Details, evidence and known limits: [`docs/QA-REPORT.md`](docs/QA-REPORT.md).
 
 | Area | Status |
 | --- | --- |

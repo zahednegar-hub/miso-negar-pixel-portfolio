@@ -12,6 +12,8 @@ vendor/
 .env.*
 wp-config.php
 
-# Existing unrelated workspace archives
+# Existing unrelated workspace archives and chat attachments
 N-GALLERY-PREMIUM-PORTFOLIO-v1.2.zip
 reports/
+.cloud-attachments/
+.freebuff/

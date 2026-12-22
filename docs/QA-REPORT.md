@@ -10,7 +10,7 @@ Tester: automated builds + headless Chrome (Chrome DevTools Protocol) + real Wor
 | --- | --- |
 | Front-end preview | `preview/index.html` served by `python -m http.server 8787` |
 | Browser | Google Chrome (headless, CDP), real time waits, fresh profile per run |
-| WordPress | WordPress latest (6.9 series), PHP 8.4.29 (NTS), SQLite Database Integration 1.8.0, PHP built-in server |
+| WordPress | WordPress 7.2 (latest at test time), PHP 8.4.29 (NTS), SQLite Database Integration 1.8.0, PHP built-in server |
 | Theme under test | `miso-negar-pixel-portfolio` copied into `wp-content/themes/`, activated via WP-CLI |
 | Static checks | `php -l` on every PHP file (PHP 8.4.29) |
 | Viewports | 1440×900, 1280×800, 768×1024, 390×844, 360×780 (device emulation with `mobile: true` for mobile/tablet) |
