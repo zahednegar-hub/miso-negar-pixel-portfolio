@@ -131,23 +131,34 @@
     root.classList.add('is-open');
     document.body.classList.add('miso-lock');
     M.sfx.ensure();
+    var frame = M.qs('#os-frame', root);
+    var screen = M.qs('#os-screen', root);
     var boot = M.qs('#os-boot', root);
-    function afterBoot() {
+    OS.pending = appId || '';
+    frame.classList.remove('os-enter'); void frame.offsetWidth; frame.classList.add('os-enter');
+    function reveal(openApp) {
       if (OS.booted) return;
       OS.booted = true;
-      if (OS.bootTimer) clearTimeout(OS.bootTimer);
+      if (OS.bootTimer) { clearTimeout(OS.bootTimer); OS.bootTimer = null; }
       if (boot) boot.classList.add('is-hidden');
-      var first = appById(appId) || (appId ? null : null);
-      if (first) openWindow(first.id);
+      screen.classList.remove('is-ready'); void screen.offsetWidth; screen.classList.add('is-ready');
+      var target = appById(openApp || OS.pending);
+      if (target) setTimeout(function () { openWindow(target.id); }, M.prefersReduced() ? 0 : 260);
       else { var f = M.qs('.os-icon', root); if (f) f.focus(); }
       M.sfx.play('notify');
     }
+    OS.skipBoot = function () { reveal(); };
     if (!OS.booted) {
       boot.classList.remove('is-hidden');
+      screen.classList.remove('is-ready');
       M.sfx.play('boot');
-      OS.bootTimer = setTimeout(afterBoot, M.prefersReduced() ? 250 : 1700);
-      boot.onclick = afterBoot;
-    } else afterBoot();
+      OS.bootTimer = setTimeout(reveal, M.prefersReduced() ? 300 : 2100);
+    } else {
+      screen.classList.remove('is-ready'); void screen.offsetWidth; screen.classList.add('is-ready');
+      var first = appById(appId);
+      if (first) openWindow(first.id);
+      M.sfx.play('open');
+    }
     M.updateClock();
   };
   function closeOS(silent) {
@@ -155,8 +166,14 @@
     root.classList.remove('is-open');
     document.body.classList.remove('miso-lock');
     var start = M.qs('#os-start', root); if (start) start.classList.remove('is-open');
+    if (OS.bootTimer) { clearTimeout(OS.bootTimer); OS.bootTimer = null; }
+    if (!OS.booted) {
+      var boot = M.qs('#os-boot', root);
+      if (boot) { boot.classList.remove('is-hidden'); }
+      var frame = M.qs('#os-frame', root);
+      if (frame) frame.classList.remove('os-enter');
+    }
     if (!silent) M.sfx.play('close');
-    if (M.prefs && M.prefs.focusComputer) {}
   }
   function buildOS(root) {
     OS.built = true; OS.wins = {}; OS.count = 0; OS.z = 30;
@@ -166,9 +183,9 @@
         '<div class="os-menubar" role="menubar">' +
           '<span class="mb-logo" aria-hidden="true">M</span>' +
           '<button type="button" class="mb-item" data-os="start">Miso</button>' +
-          '<button type="button" class="mb-item" data-os="apps">Apps</button>' +
-          '<button type="button" class="mb-item" data-os="view">View</button>' +
-          '<button type="button" class="mb-item" data-os="special">Special</button>' +
+          '<button type="button" class="mb-item" data-os="apps">' + esc(ui('appsMenu')) + '</button>' +
+          '<button type="button" class="mb-item" data-os="view">' + esc(ui('viewMenu')) + '</button>' +
+          '<button type="button" class="mb-item" data-os="special">' + esc(ui('specialMenu')) + '</button>' +
           '<span class="mb-spacer"></span>' +
           '<span class="mb-status"><i></i>' + esc(ui('openToWork')) + '</span>' +
           '<span class="mb-clock" id="os-clock">--:--</span>' +
@@ -179,10 +196,11 @@
           '<div class="os-windows" id="os-windows"></div>' +
           '<div class="os-start" id="os-start"></div>' +
           '<div class="os-dock" id="os-dock"></div>' +
-          '<div class="os-boot" id="os-boot" role="status">' +
+          '<div class="os-boot" id="os-boot" role="status" aria-live="polite">' +
             '<div class="os-boot-logo">MISO <span>OS</span></div>' +
+            '<div class="os-boot-sub">' + esc(L(s.title).split('|')[0]) + ' · ' + esc(L(s.owner)) + '</div>' +
             '<div class="os-boot-bar"><i></i></div>' +
-            '<small>' + esc(L(s.title).split('|')[0]) + ' · ' + esc(L(s.owner)) + '</small>' +
+            '<div class="os-boot-log"><span>' + esc(ui('bootLine1')) + '</span><span>' + esc(ui('bootLine2')) + '</span><span>' + esc(ui('bootLine3')) + '</span><span class="ok">' + esc(ui('bootReady')) + ' ✦</span></div>' +
             '<button type="button" class="os-boot-skip">' + esc(ui('bootSkip')) + '</button>' +
           '</div>' +
         '</div>' +
@@ -191,22 +209,22 @@
     // desktop icons
     var icons = [
       { id: 'work', label: ui('work'), icon: 'folder', act: 'work' },
-      { id: 'apps', label: 'Applications', icon: 'star', act: 'apps' },
-      { id: 'projects', label: ui('projectsTitle') || 'Projects', icon: 'folder', act: 'app' },
+      { id: 'apps', label: ui('applications'), icon: 'star', act: 'apps' },
+      { id: 'projects', label: ui('projectsTitle'), icon: 'folder', act: 'app' },
       { id: 'photography', label: ui('gallery'), icon: 'camera', act: 'app' },
       { id: 'about', label: ui('about'), icon: 'note', act: 'about' },
       { id: 'contact', label: ui('contactMe'), icon: 'mail', act: 'contact' },
-      { id: 'trash', label: 'Trash', icon: 'trash', act: 'trash' }
+      { id: 'trash', label: ui('trash'), icon: 'trash', act: 'trash' }
     ];
-    M.qs('#os-icons', root).innerHTML = icons.map(function (it) {
-      return '<button type="button" class="os-icon" data-os-icon="' + it.id + '" data-act="' + it.act + '"><span class="ic">' + M.icon(it.icon) + '</span><span>' + esc(it.label) + '</span></button>';
+    M.qs('#os-icons', root).innerHTML = icons.map(function (it, i) {
+      return '<button type="button" class="os-icon" style="--i:' + i + '" data-os-icon="' + it.id + '" data-act="' + it.act + '"><span class="ic">' + M.icon(it.icon) + '</span><span>' + esc(it.label) + '</span></button>';
     }).join('');
     // dock
     var dock = ['portfolio', 'photography', 'resume', 'skills', 'ailab', 'contact'];
-    M.qs('#os-dock', root).innerHTML = dock.map(function (id) {
+    M.qs('#os-dock', root).innerHTML = dock.map(function (id, i) {
       var a = appById(id);
-      return '<button type="button" data-dock="' + id + '" title="' + esc(L(a.name)) + '" aria-label="' + esc(L(a.name)) + '">' + M.icon(a.icon) + '</button>';
-    }).join('') + '<button type="button" data-os="start" title="' + esc(ui('start')) + '" aria-label="' + esc(ui('start')) + '">' + M.icon('monitor') + '</button>';
+      return '<button type="button" style="--i:' + i + '" data-dock="' + id + '" title="' + esc(L(a.name)) + '" aria-label="' + esc(L(a.name)) + '">' + M.icon(a.icon) + '</button>';
+    }).join('') + '<button type="button" style="--i:' + dock.length + '" data-os="start" title="' + esc(ui('start')) + '" aria-label="' + esc(ui('start')) + '">' + M.icon('monitor') + '</button>';
     // start menu
     M.qs('#os-start', root).innerHTML = '<h4>✦ ' + esc(ui('start')) + '</h4>' + (D.apps || []).map(function (a) {
       return '<button type="button" data-start="' + esc(a.id) + '"><span style="width:18px;height:18px;display:inline-block">' + M.icon(a.icon) + '</span>' + esc(L(a.name)) + '</button>';
@@ -223,7 +241,7 @@
     var root = M.qs('#os'); if (!root) return;
     var t = e.target;
     var start = M.qs('#os-start', root);
-    var boot = t.closest('.os-boot'); if (boot) { if (OS.bootTimer) clearTimeout(OS.bootTimer); OS.booted = true; boot.classList.add('is-hidden'); return; }
+    var boot = t.closest('.os-boot'); if (boot) { if (OS.skipBoot) OS.skipBoot(); return; }
     var osb = t.closest('[data-os]');
     if (osb) {
       var cmd = osb.getAttribute('data-os');
@@ -232,7 +250,7 @@
       if (cmd === 'start') { start.classList.toggle('is-open'); return; }
       if (cmd === 'apps') { start.classList.add('is-open'); return; }
       if (cmd === 'view') { var fr = M.qs('#os-frame', root); if (fr.requestFullscreen && !document.fullscreenElement) fr.requestFullscreen(); else if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen(); return; }
-      if (cmd === 'special') { M.secret(M.lang === 'fa' ? 'راز میسو: گربه‌ی اتاق را ۵ بار نوازش کن!' : 'Miso secret: pet the cat in the room 5 times!'); return; }
+      if (cmd === 'special') { M.secret(ui('specialMsg')); return; }
     }
     var di = t.closest('[data-dock]'); if (di) { M.sfx.play('click'); openAppById(di.getAttribute('data-dock')); return; }
     var si = t.closest('[data-start]'); if (si) { M.sfx.play('click'); start.classList.remove('is-open'); openAppById(si.getAttribute('data-start')); return; }
@@ -243,7 +261,7 @@
       else if (act === 'about') { M.sfx.play('click'); M.openAbout(); }
       else if (act === 'contact') { M.sfx.play('click'); M.openContact(); }
       else if (act === 'apps') { M.sfx.play('menu'); start.classList.add('is-open'); }
-      else if (act === 'trash') { M.sfx.play('secret'); M.toast(M.lang === 'fa' ? 'سطل خالی است — جز چند ایده‌ی قدیمی و یک گربه‌ی خواب‌آلود.' : 'Trash is empty — except a few old ideas and one sleepy cat.'); }
+      else if (act === 'trash') { M.sfx.play('secret'); M.toast(ui('trashMsg')); }
       else if (act === 'app') { M.sfx.play('click'); openAppById(oi.getAttribute('data-os-icon')); }
       return;
     }
@@ -283,7 +301,8 @@
     var app = appById(appId); if (!app) return;
     if (OS.wins[appId] && !opts.force) {
       var ex = OS.wins[appId].el;
-      ex.classList.remove('is-min'); focusWin(appId); return;
+      if (ex.classList.contains('is-min')) { ex.classList.remove('is-min'); popWin(ex); }
+      focusWin(appId); return;
     }
     var layer = M.qs('#os-windows', root), scr = M.qs('#os-screen', root);
     var sw = scr.clientWidth, sh = scr.clientHeight;
@@ -292,6 +311,7 @@
     var H = Math.min(sh - 70, app.kind === 'resume' || app.kind === 'ailab' || app.kind === 'about' ? 470 : 380);
     var step = OS.count++;
     var left = Math.max(8, Math.min(sw - W - 8, 92 + (step * 26) % 150));
+    if (M.lang === 'fa') left = Math.max(8, Math.min(sw - W - 8, sw - W - left));
     var top = Math.max(8, Math.min(sh - H - 56, 14 + (step * 24) % 90));
     var win = document.createElement('section');
     win.className = 'os-win';
@@ -312,6 +332,7 @@
     OS.wins[appId] = { el: win, app: app };
     if (small || opts.max) win.classList.add('is-max');
     bindWin(win);
+    popWin(win);
     focusWin(appId);
     var ic = M.qs('[data-os-icon="' + appId + '"]', root); if (ic) ic.classList.add('is-open');
     M.sfx.play('open');
@@ -340,23 +361,50 @@
     layer.appendChild(win);
     OS.wins[key] = { el: win, app: { name: p.title } };
     if (scr.clientWidth < 560) win.classList.add('is-max');
-    bindWin(win); focusWin(key); M.sfx.play('open');
+    bindWin(win); popWin(win); focusWin(key); M.sfx.play('open');
   }
   function focusWin(id) {
     var w = OS.wins[id]; if (!w) return;
     OS.z += 1; w.el.style.zIndex = String(OS.z);
     M.qsa('.os-win', document).forEach(function (n) { n.classList.toggle('is-focus', n === w.el); });
   }
+  function popWin(el) { el.classList.remove('is-opening'); void el.offsetWidth; el.classList.add('is-opening'); }
+  function focusTop() {
+    var best = null, bz = -1;
+    M.qsa('.os-win', document).forEach(function (n) {
+      if (n.classList.contains('is-min') || n.classList.contains('is-closing')) return;
+      var z = parseInt(n.style.zIndex || '0', 10);
+      if (z >= bz) { bz = z; best = n; }
+    });
+    M.qsa('.os-win', document).forEach(function (n) { n.classList.remove('is-focus'); });
+    if (best) best.classList.add('is-focus');
+  }
+  function toggleMax(win, id) {
+    win.classList.toggle('is-max');
+    popWin(win);
+    if (id) focusWin(id);
+  }
   function winCmd(id, cmd) {
     var w = OS.wins[id]; if (!w) return;
+    var el = w.el;
     M.sfx.play(cmd === 'close' ? 'close' : 'click');
     if (cmd === 'close') {
       var iconId = id.indexOf('project:') === 0 ? null : id;
-      w.el.remove(); delete OS.wins[id];
+      delete OS.wins[id];
+      el.classList.add('is-closing');
+      setTimeout(function () { if (el.parentNode) el.remove(); }, M.prefersReduced() ? 0 : 150);
       var ic = iconId ? M.qs('[data-os-icon="' + iconId + '"]') : null; if (ic) ic.classList.remove('is-open');
+      focusTop();
+      return;
     }
-    if (cmd === 'min') w.el.classList.toggle('is-min');
-    if (cmd === 'max') w.el.classList.toggle('is-max');
+    if (cmd === 'min') {
+      if (el.classList.contains('is-min')) { el.classList.remove('is-min'); popWin(el); focusWin(id); }
+      else {
+        el.classList.add('is-minimizing');
+        setTimeout(function () { el.classList.remove('is-minimizing'); el.classList.add('is-min'); focusTop(); }, M.prefersReduced() ? 0 : 160);
+      }
+    }
+    if (cmd === 'max') toggleMax(el, id);
   }
   function bindWin(win) {
     var body = M.qs('.os-win-body', win);
@@ -365,6 +413,10 @@
     var id = win.getAttribute('data-win');
     if (bar && !bar._bound) {
       bar._bound = true;
+      bar.addEventListener('dblclick', function (e) {
+        if (e.target.closest('button')) return;
+        toggleMax(win, id);
+      });
       bar.addEventListener('pointerdown', function (e) {
         if (e.target.closest('button')) return;
         if (win.classList.contains('is-max')) return;

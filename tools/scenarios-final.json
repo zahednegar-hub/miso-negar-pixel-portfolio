@@ -5,12 +5,17 @@
   "scenarios": [
     {"name": "room", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3200, "shot": "01-room-desktop.png",
       "actions": [
+        {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3600},
+        {"eval": "Miso.catState.tx=Miso.catState.x; Miso.catState.ty=Miso.catState.y;", "wait": 200, "shot": "01-room-desktop.png"},
+        {"wait": 2600, "shot": "01b-cat-walking.png"},
+        {"click": "#cat", "wait": 350, "shot": "01c-cat-meow.png"},
         {"click": "[data-act=\"index\"]", "wait": 600, "shot": "16-index-drawer.png"},
         {"key": "Escape", "code": 27, "wait": 300}
       ]},
-    {"name": "os", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3000,
+    {"name": "os", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3300,
       "actions": [
-        {"click": ".hotspot[data-action=\"computer\"]", "wait": 2600, "shot": "02-miso-os.png"},
+        {"click": ".hotspot[data-action=\"computer\"]", "wait": 780, "shot": "02a-os-boot.png"},
+        {"wait": 2300, "shot": "02-miso-os.png"},
         {"click": "#os-dock [data-dock=\"photography\"]", "wait": 1100, "shot": "03-photography-gallery.png"},
         {"click": ".os-win [data-photo]", "wait": 800, "shot": "04-lightbox.png"},
         {"key": "Escape", "code": 27, "wait": 400},
@@ -27,31 +32,45 @@
         {"click": ".hotspot[data-action=\"library\"]", "wait": 600},
         {"click": "[data-lib-tab=\"certificates\"]", "wait": 600, "shot": "09-library-certificates.png"}
       ]},
-    {"name": "night", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3200,
+    {"name": "night", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3300,
       "actions": [
+        {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3600},
         {"click": ".hotspot[data-action=\"lamp\"]", "wait": 500},
         {"click": "[data-phase-btn=\"night\"]", "wait": 600},
         {"click": ".modal [data-close]", "wait": 400},
         {"click": ".hotspot[data-action=\"window\"]", "wait": 500},
         {"click": "[data-weather-btn=\"rain\"]", "wait": 500},
-        {"click": "[data-act=\"curtain-toggle\"]", "wait": 500},
         {"click": ".modal [data-close]", "wait": 900, "shot": "10-room-night-rain.png"}
       ]},
-    {"name": "persian", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3000,
+    {"name": "weather", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3300,
+      "actions": [
+        {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3600},
+        {"click": ".hotspot[data-action=\"window\"]", "wait": 500},
+        {"click": "[data-weather-btn=\"rain\"]", "wait": 500},
+        {"click": ".modal [data-close]", "wait": 900, "shot": "10a-room-rain.png"},
+        {"click": ".hotspot[data-action=\"window\"]", "wait": 500},
+        {"click": "[data-weather-btn=\"snow\"]", "wait": 500},
+        {"click": ".modal [data-close]", "wait": 900, "shot": "10b-room-snow.png"},
+        {"click": ".hotspot[data-action=\"window\"]", "wait": 500},
+        {"click": "[data-weather-btn=\"clear\"]", "wait": 300},
+        {"click": ".modal [data-close]", "wait": 300}
+      ]},
+    {"name": "persian", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "loadWait": 3200,
       "actions": [
         {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3400},
-        {"click": "#lang-btn", "wait": 1200, "shot": "11-room-persian.png"},
-        {"click": ".hotspot[data-action=\"computer\"]", "wait": 2700, "shot": "12-os-persian.png"}
+        {"click": "#lang-btn", "wait": 1300, "shot": "11-room-persian.png"},
+        {"click": ".hotspot[data-action=\"computer\"]", "wait": 800, "shot": "12a-os-boot-persian.png"},
+        {"wait": 2300, "shot": "12-os-persian.png"},
+        {"click": "#os-dock [data-dock=\"resume\"]", "wait": 1000, "shot": "12b-os-window-persian.png"}
       ]},
     {"name": "mobile", "url": "http://127.0.0.1:8787/preview/index.html", "width": 390, "height": 844, "mobile": true, "loadWait": 3200,
       "actions": [
-        {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3400},
-        {"shot": "14-mobile-room.png"},
+        {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3500, "shot": "14-mobile-room.png"},
         {"click": ".hotspot[data-action=\"computer\"]", "wait": 2700, "shot": "13-mobile-os.png"}
       ]},
     {"name": "tablet", "url": "http://127.0.0.1:8787/preview/index.html", "width": 768, "height": 1024, "mobile": true, "loadWait": 3200,
       "actions": [
-        {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3400, "shot": "15-tablet-room.png"}
+        {"eval": "localStorage.removeItem('miso-prefs'); location.reload();", "wait": 3500, "shot": "15-tablet-room.png"}
       ]}
   ]
 }

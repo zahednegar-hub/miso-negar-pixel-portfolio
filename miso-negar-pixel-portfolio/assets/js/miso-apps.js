@@ -450,11 +450,7 @@
       } else {
         M.sfx.play('notify'); M.toast(M.ui('cat1'), 1800);
       }
-      var room = M.qs('#room');
-      if (room && !M.prefersReduced()) {
-        var hs = M.qs('[data-action="cat"]', room);
-        if (hs) hs.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)' }, { transform: 'translateY(0)' }], { duration: 360, easing: 'steps(3,end)' });
-      }
+      if (M.catReact) M.catReact();
     },
     music: function () { M.toggleMusic(); }
   };

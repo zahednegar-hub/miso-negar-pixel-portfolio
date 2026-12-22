@@ -70,7 +70,14 @@ a{color:inherit}
 .room[data-phase="day"].lamp-on .lamp-glow{opacity:.35}
 .room[data-phase="night"].lamp-on .lamp-glow{opacity:1}
 .room-env{position:absolute;inset:0;pointer-events:none;z-index:3}
-.weather-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.weather-pane{position:absolute;z-index:4;pointer-events:none;overflow:hidden;background:transparent}
+.weather-pane--l{left:41%;top:19.3%;width:7.2%;height:21%}
+.weather-pane--r{left:56.8%;top:19.7%;width:5.5%;height:17.9%}
+.weather-pane canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.weather-glass{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.room.weather-rain .weather-glass{opacity:1;background:linear-gradient(180deg,rgba(105,125,190,.42),rgba(140,155,210,.2))}
+.room.weather-snow .weather-glass{opacity:1;background:linear-gradient(180deg,rgba(225,238,255,.62),rgba(205,220,250,.32))}
+.room.weather-rain .weather-pane::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 35%)}
 .curtain{position:absolute;top:14.5%;width:5.2%;height:33%;z-index:5;pointer-events:none;background:
   repeating-linear-gradient(90deg,var(--curtain) 0 7px,rgba(255,255,255,.4) 7px 9px,rgba(120,60,90,.22) 9px 11px);
   border:2px solid var(--ink);opacity:0;transform:scaleX(.2);transform-origin:left center;transition:transform .55s cubic-bezier(.5,1.4,.5,1),opacity .25s;box-shadow:2px 2px 0 var(--shadow)}
@@ -79,9 +86,7 @@ a{color:inherit}
 .room.curtains-closed .curtain{opacity:1;transform:scaleX(2.08)}
 .curtain::after{content:"";position:absolute;inset:6% 0 auto 0;height:3px;background:var(--accent);opacity:.85}
 .room-mood{position:absolute;inset:0;z-index:6;pointer-events:none;transition:opacity .6s,background .6s}
-.room.weather-rain .room-art{filter:brightness(.95) saturate(.82) hue-rotate(8deg)}
-.room[data-phase="night"].weather-rain .room-art{filter:brightness(.66) saturate(.78) hue-rotate(195deg)}
-.room.weather-snow .room-mood{background:radial-gradient(ellipse 44% 54% at 50% 50%,rgba(225,240,255,.22),rgba(225,240,255,0) 76%)}
+/* weather never tints or filters the room: it is drawn only in the window glass */
 
 /* hotspots */
 .hotspots{position:absolute;inset:0;z-index:8}
@@ -100,15 +105,21 @@ a{color:inherit}
 .hotspot.is-down:hover .tip{transform:none}
 @keyframes dotpulse{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.12)}}
 
-/* character sprite */
-.sprite{position:absolute;left:43.2%;top:45.5%;width:4.5%;z-index:7;image-rendering:pixelated;pointer-events:auto;background:none;border:0;padding:0;transform-origin:bottom center;animation:sprite-bob 2.4s steps(2,end) infinite}
-.sprite canvas{width:100%;height:auto;image-rendering:pixelated;display:block;filter:drop-shadow(3px 4px 0 rgba(43,26,74,.25))}
-.sprite:hover canvas{filter:drop-shadow(3px 4px 0 rgba(43,26,74,.25)) brightness(1.06)}
-.sprite.is-jump{animation:sprite-jump .5s steps(3,end)}
-.sprite .bubble{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:var(--cream);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
-.sprite.talk .bubble{opacity:1}
-@keyframes sprite-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
-@keyframes sprite-jump{0%{transform:translateY(0)}40%{transform:translateY(-18%) scaleY(1.04)}100%{transform:translateY(0)}}
+/* Miso the cat (wandering pixel cat) */
+.cat-bed{position:absolute;left:60.6%;top:64.6%;width:8.4%;z-index:6;pointer-events:none;line-height:0}
+.cat-bed canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+.room[data-phase="night"] .cat-bed canvas{filter:brightness(.72) saturate(.9) hue-rotate(195deg)}
+.cat{position:absolute;left:0;top:0;width:7.2%;padding:0;border:0;background:none;z-index:7;cursor:pointer;pointer-events:auto;will-change:transform;transform:translate3d(0,0,0);line-height:0;-webkit-tap-highlight-color:transparent}
+.cat-body{display:block;transform-origin:center center}
+.cat.is-flip .cat-body{transform:scaleX(-1)}
+.cat canvas{width:100%;height:auto;display:block;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(43,26,74,.26));pointer-events:none}
+.cat:hover canvas,.cat:focus-visible canvas{filter:drop-shadow(0 3px 0 rgba(43,26,74,.26)) brightness(1.07)}
+.cat:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cat.is-hop canvas{animation:cat-hop .42s steps(3,end)}
+.cat-meow{position:absolute;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%) translateY(4px);background:var(--cream);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:2px 7px;font-family:var(--font-body);font-size:11px;font-weight:800;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;line-height:1.6;color:var(--ink)}
+.cat.talk .cat-meow{opacity:1;transform:translateX(-50%) translateY(0)}
+.room[data-phase="night"] .cat canvas{filter:drop-shadow(0 3px 0 rgba(10,8,40,.45)) brightness(.72) saturate(.9) hue-rotate(195deg)}
+@keyframes cat-hop{0%{transform:translateY(0) scaleY(1)}35%{transform:translateY(-16%) scaleY(1.06)}70%{transform:translateY(-4%) scaleY(.97)}100%{transform:translateY(0) scaleY(1)}}
 
 /* dock */
 .dock{display:flex;justify-content:center;align-items:center;gap:6px;padding:12px 14px 20px;position:relative;z-index:20;flex-wrap:wrap}

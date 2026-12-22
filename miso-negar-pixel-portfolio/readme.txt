@@ -12,7 +12,7 @@ An interactive pixel-art room, retro Miso OS and portfolio for Negar Zahed, with
 
 == Description ==
 
-Miso turns the front page into an explorable pixel room. Click the computer to boot Miso OS and its 13 apps, open the bookshelf for education, experience and certificates, change lamp time of day, close the curtains and change the weather, browse the real N GALLERY photography, and contact Negar from the sofa.
+Miso turns the front page into an explorable pixel room. Click the computer to boot Miso OS and its 13 apps, watch Miso the pixel cat walk around the room, open the bookshelf for education, experience and certificates, change lamp time of day, close the curtains and change the weather (rain and snow fall outside the windows only), browse the real N GALLERY photography, and contact Negar from the sofa. The whole interface switches between English and Persian (RTL).
 
 The site is bilingual (English and Persian, RTL/LTR), uses original synthesized sound effects, and is fully editable from the MISO STUDIO admin panel: General Settings, Color Studio (with live preview and presets), Room Editor, Portfolio Manager, About & Resume, Gallery Manager, Sound Studio, Typography & Layout, SEO & Social, and Backup & Restore.
 

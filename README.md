@@ -6,7 +6,7 @@ The project is a real, installable **WordPress theme** (`Miso — Negar Pixel Po
 
 ![Miso room](screenshots/01-room-desktop.png)
 
-> **Design direction:** the room, palette and point-and-click feel follow the reference *Cozy Pixel Room* — a floating isometric room on lavender, pastel pink walls, mint desk and sofa, sunset windows, fairy lights, a pixel character and a retro cream/pink OS. All artwork, code and sounds are original; nothing was copied from the reference or from other sites.
+> **Design direction:** the room, palette and point-and-click feel follow the reference *Cozy Pixel Room* — a floating isometric room on lavender, pastel pink walls, mint desk and sofa, sunset windows, fairy lights, a wandering pixel cat and a retro cream/pink OS. All artwork, code and sounds are original; nothing was copied from the reference or from other sites.
 
 ---
 
@@ -24,12 +24,12 @@ The project is a real, installable **WordPress theme** (`Miso — Negar Pixel Po
 
 ### Features
 
-- **Interactive pixel room** — 12 clickable objects, tooltips, pulsing markers, pixel character (Negar) with idle animation and reactions, pet cat, plant that grows, sparkles, hidden easter eggs.
-- **Miso OS** — the computer plays a boot sequence and opens a retro desktop with menu bar, icons, dock, clock, trash, Start menu, and draggable / minimizable / maximizable / resizable windows with focus ordering.
+- **Interactive pixel room** — 12 clickable object areas, tooltips, pulsing markers, **Miso the pixel cat** who sits, flicks her tail, walks around the floor between furniture and reacts when you pet her (meow, hop, 5-pet secret), a plush cat bed, plant that grows, sparkles and hidden easter eggs. No static character sprite: only the cat lives in the room.
+- **Miso OS** — the computer plays a CRT-style opening and an animated boot sequence (progress bar + boot log), then a retro desktop drops in: staggered icons, rising dock, menu bar with clock, trash, Start menu, and draggable / minimizable / maximizable / resizable windows (double-click the title bar to maximize) with open / minimize / close animations and focus ordering. Every OS label, menu, icon, boot line, toast and status text is translated for English and Persian (RTL), and new windows open on the right in Persian.
 - **13 apps** — My Portfolio, About Me, My Resume, My Skills, Graphic Design, Photography, Painting & Illustration, UI/UX Design, Web Development, My Projects, AI & Creative Lab, Services, Contact Me. Case studies open in their own OS windows.
 - **Real N GALLERY photography** — 28 real photographs by Negar Zahed with categories, filters, captions (client, year, place) and a fullscreen lightbox (prev / next / Esc / arrow keys). No stock photos.
 - **Lamp** — Day / Sunset / Night modes with room lighting, lamp glow and a day/night filter.
-- **Curtains & weather** — open/close curtains, Clear / Rain / Snow particles and matching room mood.
+- **Curtains & weather** — open/close curtains and Clear / Rain / Snow. Weather is drawn only inside the two window panes (pixel rain / snow plus a glass tint); the room itself is never tinted or filtered.
 - **Picture frame, sofa, mood board, coffee table** — connect to the gallery, contact window, working values and availability.
 - **Original pixel sound design** — all effects are synthesized with the Web Audio API (no audio files, no copyrighted music): click, menu, object, open, close, boot, notify, success, secret. Sound is silent until the first user gesture. Sound ON/OFF, master volume, per-effect volume, optional background music (off by default, toggled from the room radio).
 - **Bilingual EN / FA** — full interface and content in English and Persian, RTL/LTR, Vazirmatn for Persian, default language configurable.
@@ -147,7 +147,7 @@ Tested in headless Chrome (desktop 1440, laptop 1280, tablet 768, mobile 390/360
 | --- | --- |
 | PHP syntax (all theme files, PHP 8.4) | Pass |
 | WordPress install + theme activation | Pass |
-| Room, hotspots, phases, weather, curtains, character, cat, plant | Pass |
+| Room, hotspots, phases, weather, curtains, cat (walk + react), plant | Pass |
 | Computer boot + Miso OS + 13 apps + windows (drag/min/max/close) | Pass |
 | Photography gallery filters + lightbox + case study windows | Pass |
 | EN/FA switch, RTL, Persian typography | Pass |

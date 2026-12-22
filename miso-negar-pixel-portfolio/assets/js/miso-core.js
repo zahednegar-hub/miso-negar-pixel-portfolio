@@ -31,7 +31,11 @@
       closeWindow: 'Close window', minimize: 'Minimize', maximize: 'Maximize', folder: 'Folder', loading: 'Loading...',
       contactMe: 'Contact Me', aiLab: 'AI & Creative Lab', portfolio: 'My Portfolio', resume: 'My Resume', skills: 'My Skills',
       email: 'Email', phone: 'Phone', website: 'Website', github: 'GitHub', galleryLink: 'N GALLERY', at: 'at', year: 'Year',
-      projectsTitle: 'My Projects', paintingsTitle: 'Painting & Illustration'
+      projectsTitle: 'My Projects', paintingsTitle: 'Painting & Illustration',
+      appsMenu: 'Apps', viewMenu: 'View', specialMenu: 'Special', applications: 'Applications', trash: 'Trash',
+      bootLine1: 'Starting Miso OS', bootLine2: 'Loading portfolio', bootLine3: 'Waking up the cat', bootReady: 'Ready',
+      trashMsg: 'Trash is empty — except a few old ideas and one sleepy cat.', specialMsg: 'Miso secret: pet the cat in the room 5 times!',
+      meow: 'Meow!', catHint: 'Pet Miso the cat'
     },
     fa: {
       enter: 'روی یکی از نشانه‌های درخشان کلیک کن و اتاق را کشف کن.', index: 'فهرست', sound: 'صدا', lang: 'English',
@@ -60,7 +64,11 @@
       closeWindow: 'بستن پنجره', minimize: 'کوچک کردن', maximize: 'بزرگ کردن', folder: 'پوشه', loading: 'در حال بارگذاری...',
       contactMe: 'ارتباط با من', aiLab: 'آزمایشگاه هوش مصنوعی', portfolio: 'پورتفولیوی من', resume: 'رزومه من', skills: 'مهارت‌های من',
       email: 'ایمیل', phone: 'تلفن', website: 'وب‌سایت', github: 'گیت‌هاب', galleryLink: 'گالری N', at: 'در', year: 'سال',
-      projectsTitle: 'پروژه‌های من', paintingsTitle: 'نقاشی و تصویرسازی'
+      projectsTitle: 'پروژه‌های من', paintingsTitle: 'نقاشی و تصویرسازی',
+      appsMenu: 'برنامه‌ها', viewMenu: 'نمایش', specialMenu: 'ویژه', applications: 'برنامه‌ها', trash: 'سطل زباله',
+      bootLine1: 'راه‌اندازی میسو او‌اس', bootLine2: 'بارگذاری نمونه‌کارها', bootLine3: 'بیدار کردن گربه', bootReady: 'آماده',
+      trashMsg: 'سطل خالی است — جز چند ایده‌ی قدیمی و یک گربه‌ی خواب‌آلود.', specialMsg: 'راز میسو: گربه‌ی اتاق را ۵ بار نوازش کن!',
+      meow: 'میو!', catHint: 'نوازش گربه‌ی میسو'
     }
   };
   var CATS = {
@@ -291,33 +299,57 @@
     ROOM.curtains = !!closed; M.prefs.curtains = ROOM.curtains; M.savePrefs();
     var room = M.qs('#room'); if (room) room.classList.toggle('curtains-closed', ROOM.curtains);
     var btn = M.qs('[data-act="curtain-toggle"]'); if (btn) btn.textContent = M.ui(ROOM.curtains ? 'openCurtains' : 'closeCurtains');
+    if (M.weather && M.weather !== 'clear') weatherLoop();
     if (!silent) Sfx.play('object');
   };
 
+  /* weather lives only inside the window glass panes (two small pixel canvases) */
   var weatherRaf = null;
   function weatherLoop() {
-    if (weatherRaf) cancelAnimationFrame(weatherRaf);
-    var canvas = M.qs('#weather-canvas'); if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var room = M.qs('#room');
-    function resize() { canvas.width = room.clientWidth; canvas.height = room.clientHeight; }
-    resize();
-    if (M.weather === 'clear' || M.prefersReduced()) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
-    var parts = [];
-    var n = M.weather === 'rain' ? 90 : 60;
-    for (var i = 0; i < n; i++) parts.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, s: 3 + Math.random() * 5, v: 2 + Math.random() * 4 });
-    function frame() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (M.weather === 'rain') {
-        ctx.strokeStyle = 'rgba(205,225,255,.7)'; ctx.lineWidth = 1.4;
-        parts.forEach(function (p) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 2, p.y + p.s * 3); ctx.stroke(); p.x -= 1.4; p.y += p.v * 3.4; if (p.y > canvas.height) { p.y = -8; p.x = Math.random() * canvas.width; } });
-      } else {
-        ctx.fillStyle = 'rgba(255,255,255,.92)';
-        parts.forEach(function (p) { ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s > 5 ? 3 : 2, p.s > 5 ? 3 : 2); p.x -= .5; p.y += p.v * .8; if (p.y > canvas.height) { p.y = -6; p.x = Math.random() * canvas.width; } });
-      }
-      if (M.weather !== 'clear') weatherRaf = requestAnimationFrame(frame);
+    if (weatherRaf) { cancelAnimationFrame(weatherRaf); weatherRaf = null; }
+    var room = M.qs('#room'); if (!room) return;
+    var panes = M.qsa('.weather-pane', room);
+    if (!panes.length) return;
+    var states = [];
+    panes.forEach(function (pane) {
+      var cv = M.qs('canvas', pane);
+      var w = Math.max(8, Math.ceil(pane.clientWidth / 3)), h = Math.max(8, Math.ceil(pane.clientHeight / 3));
+      if (cv.width !== w) cv.width = w;
+      if (cv.height !== h) cv.height = h;
+      states.push({ cv: cv, ctx: cv.getContext('2d'), w: w, h: h, parts: [] });
+    });
+    var rain = M.weather === 'rain', snow = M.weather === 'snow';
+    function clearAll() { states.forEach(function (s) { s.ctx.clearRect(0, 0, s.w, s.h); }); }
+    if ((!rain && !snow) || M.prefersReduced() || ROOM.curtains) { clearAll(); return; }
+    states.forEach(function (s) {
+      var n = Math.max(5, Math.round(s.w * s.h / (rain ? 40 : 60)));
+      for (var i = 0; i < n; i++) s.parts.push({ x: Math.random() * s.w, y: Math.random() * s.h, len: 2 + Math.floor(Math.random() * 2), big: Math.random() > .55, v: 0.75 + Math.random() * 0.8 });
+    });
+    var last = 0;
+    function frame(now) {
+      var dt = Math.min(50, last ? now - last : 16); last = now;
+      states.forEach(function (s) {
+        var c = s.ctx; c.clearRect(0, 0, s.w, s.h);
+        if (rain) {
+          c.fillStyle = 'rgba(205,228,255,.85)';
+          s.parts.forEach(function (p) {
+            c.fillRect(Math.round(p.x), Math.round(p.y), 1, p.len);
+            c.fillRect(Math.round(p.x) - 1, Math.round(p.y) + p.len, 1, 1);
+            p.y += p.v * dt * 0.085; p.x -= p.v * dt * 0.018;
+            if (p.y > s.h) { p.y = -p.len; p.x = Math.random() * (s.w + 3); }
+          });
+        } else {
+          c.fillStyle = 'rgba(255,255,255,.95)';
+          s.parts.forEach(function (p) {
+            c.fillRect(Math.round(p.x), Math.round(p.y), p.big ? 2 : 1, p.big ? 2 : 1);
+            p.y += p.v * dt * 0.032; p.x += Math.sin((p.y + p.x) * 0.35) * dt * 0.002;
+            if (p.y > s.h) { p.y = -2; p.x = Math.random() * s.w; }
+          });
+        }
+      });
+      weatherRaf = requestAnimationFrame(frame);
     }
-    frame();
+    weatherRaf = requestAnimationFrame(frame);
   }
   M.weatherLoop = weatherLoop;
 
@@ -334,41 +366,217 @@
     setTimeout(function () { s.remove(); }, 2100);
   }
 
-  /* ---------- pixel character (Negar sprite drawn on canvas) ---------- */
-  var SPRITE = [
-    '....hhhh....', '...hhhhhh...', '..hhhhhhhh..', '..hhsssshh..', '..ssssssss..', '..sesssses..',
-    '..scsssscs..', '...ssssss...', '..pppppppp..', '.sppwwwwpps.', '.sppwwwwpps.', '..pppppppp..',
-    '..dddddddd..', '..dddddddd..', '..ddd..ddd..', '..bbb..bbb..', '.bbbb..bbbb.'
+  /* ---------- Miso the cat: original pixel cat that wanders the room ---------- */
+  var CAT = { x: 62, y: 67, tx: 62, ty: 67, dir: 1, state: 'sit', frame: -1, t: 0, raf: 0, last: 0, frames: null, btn: null, cv: null, timer: 0, flick: 0, meowTimer: 0, paused: false, ro: null, left: 0, top: 0, size: 0 };
+  M.catState = CAT;
+  var CAT_W = 7.2, CAT_ASPECT = 64 / 72;
+  var CATC = { o: '#3a2140', b: '#f6a55e', d: '#dd7f3e', l: '#ffe3bd', p: '#ff9fb4', e: '#2b1a4a', w: '#fff8e8' };
+  /* original pixel-art cat drawn cell by cell on an 18 × 16 grid (unit = 4px) */
+  function catCell(c, x, y, col, w, h) { c.fillStyle = col; c.fillRect(Math.round(x * 4), Math.round(y * 4), Math.round((w || 1) * 4), Math.round((h || 1) * 4)); }
+  function catEll(c, cx, cy, rx, ry, col) {
+    c.fillStyle = col;
+    for (var y = 0; y < 16; y++) for (var x = 0; x < 18; x++) {
+      var dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry;
+      if (dx * dx + dy * dy <= 1) c.fillRect(x * 4, y * 4, 4, 4);
+    }
+  }
+  function catTri(c, tipx, tipy, half, height, col) {
+    c.fillStyle = col;
+    for (var i = 0; i < height * 2; i++) {
+      var yy = tipy + i * .5, hw = half * (i * .5 + .5) / height;
+      c.fillRect(Math.round((tipx - hw) * 4), Math.round(yy * 4), Math.round(hw * 8), 2);
+    }
+  }
+  var CAT_TAILS = [
+    [[3.0, 9.4], [2.1, 8.9], [1.5, 7.9], [1.3, 6.7], [1.8, 5.6]],
+    [[3.0, 9.4], [2.1, 8.9], [1.4, 8.1], [1.1, 7.0], [1.4, 6.0]],
+    [[3.0, 9.4], [2.1, 9.2], [1.3, 8.7], [0.9, 7.7], [1.1, 6.6]],
+    [[3.0, 9.4], [2.1, 9.1], [1.4, 8.5], [1.1, 7.5], [1.4, 6.4]]
   ];
-  var SPAL = { h: '#3a2140', s: '#ffd2b0', e: '#2b1a4a', c: '#ff9fb4', p: '#fd5baa', w: '#fff8e8', d: '#7a5cff', b: '#2b1a4a' };
-  function drawSprite(canvas) {
-    var px = 6, w = 12, h = SPRITE.length;
-    canvas.width = w * px; canvas.height = h * px;
-    var ctx = canvas.getContext('2d');
-    SPRITE.forEach(function (row, y) {
-      for (var x = 0; x < w; x++) {
-        var ch = row[x]; if (!SPAL[ch]) continue;
-        ctx.fillStyle = SPAL[ch]; ctx.fillRect(x * px, y * px, px, px);
+  function catFrame(kind, v) {
+    var cv = document.createElement('canvas'); cv.width = 72; cv.height = 64;
+    var c = cv.getContext('2d'), K = CATC;
+    if (kind === 'sit') {
+      var st = v ? [[3.2, 13.4], [2.2, 13.4], [1.4, 12.8], [1.2, 11.4], [1.8, 10.2], [2.8, 9.4]] : [[3.2, 13.4], [2.2, 13.4], [1.2, 12.6], [0.6, 11.4], [0.8, 10.2], [1.6, 9.4]];
+      st.forEach(function (t, i) { catCell(c, t[0], t[1], i === st.length - 1 ? K.d : K.b, 1.6, 1.2); });
+      catEll(c, 9, 11, 4.6, 4.6, K.o); catEll(c, 9, 11.1, 3.7, 3.7, K.b); catEll(c, 9, 12.2, 2.3, 2.4, K.l);
+      catCell(c, 5.9, 9.4, K.d, 0.9, 2.2); catCell(c, 7.6, 8.6, K.d, 0.9, 1.8);
+      catCell(c, 8.2, 14.4, K.b, 1.6, 1.4); catCell(c, 10.2, 14.4, K.b, 1.6, 1.4);
+      catCell(c, 8.2, 15.5, K.o, 1.6, 0.5); catCell(c, 10.2, 15.5, K.o, 1.6, 0.5);
+      catTri(c, 6.6, 1.2, 1.9, 3.6, K.o); catTri(c, 12.4, 1.2, 1.9, 3.6, K.o);
+      catTri(c, 6.6, 1.9, 1.2, 2.6, K.p); catTri(c, 12.4, 1.9, 1.2, 2.6, K.p);
+      catEll(c, 9.5, 6.0, 5.0, 4.6, K.o); catEll(c, 9.5, 6.1, 4.1, 3.7, K.b);
+      catCell(c, 9.1, 2.4, K.d, 0.8, 1.4); catCell(c, 7.4, 2.8, K.d, 0.7, 1.1); catCell(c, 10.8, 2.8, K.d, 0.7, 1.1);
+      catEll(c, 9.5, 7.6, 2.4, 1.8, K.l);
+      catCell(c, 7.5, 5.4, K.e, 1.1, 1.5); catCell(c, 10.6, 5.4, K.e, 1.1, 1.5);
+      catCell(c, 7.5, 5.4, K.w, 0.5, 0.5); catCell(c, 10.6, 5.4, K.w, 0.5, 0.5);
+      catCell(c, 9.2, 7.0, K.p, 0.8, 0.6); catCell(c, 6.3, 7.6, K.p, 1.0, 0.6); catCell(c, 12.0, 7.6, K.p, 1.0, 0.6);
+      return cv;
+    }
+    CAT_TAILS[v % 4].forEach(function (t, i) { catCell(c, t[0] - 0.5, t[1], i === 4 ? K.d : K.b, 1.4, 1.3); });
+    var legs = v % 2 === 0 ? [[4.0, 1.9], [6.3, 1.9], [9.2, 1.9], [11.2, 1.9]] : [[3.4, 1.9], [6.6, 1.9], [8.7, 1.9], [11.6, 1.9]];
+    legs.forEach(function (l) { catCell(c, l[0], 11.4, K.b, l[1], 2.8); });
+    legs.forEach(function (l) { catCell(c, l[0], 14.2, K.o, l[1], 0.8); });
+    catEll(c, 8.0, 9.9, 4.1, 3.2, K.o); catEll(c, 8.0, 10.0, 3.3, 2.4, K.b); catEll(c, 8.4, 11.1, 2.4, 1.2, K.l);
+    catCell(c, 5.5, 7.5, K.d, 0.9, 2.0); catCell(c, 7.2, 7.1, K.d, 0.9, 1.8);
+    catTri(c, 9.6, 1.4, 1.6, 2.8, K.o); catTri(c, 13.0, 1.4, 1.6, 2.8, K.o);
+    catTri(c, 9.6, 2.0, 0.95, 1.9, K.p); catTri(c, 13.0, 2.0, 0.95, 1.9, K.p);
+    catEll(c, 11.4, 6.3, 4.2, 4.0, K.o); catEll(c, 11.4, 6.4, 3.4, 3.2, K.b);
+    catCell(c, 10.8, 3.0, K.d, 0.8, 1.3);
+    catEll(c, 12.6, 7.6, 1.7, 1.4, K.l);
+    catCell(c, 11.8, 5.6, K.e, 1.0, 1.4); catCell(c, 11.8, 5.6, K.w, 0.45, 0.45);
+    catCell(c, 13.6, 7.1, K.p, 0.7, 0.6); catCell(c, 9.5, 7.6, K.p, 0.9, 0.6);
+    return cv;
+  }
+  /* a plush cat bed sits where the old illustration had a painted cat; Miso now walks around the room instead */
+  function buildCatBed(room) {
+    var wrap = document.createElement('span');
+    wrap.className = 'cat-bed'; wrap.setAttribute('aria-hidden', 'true');
+    var cv = document.createElement('canvas'); cv.width = 117; cv.height = 96;
+    wrap.appendChild(cv);
+    room.appendChild(wrap);
+    if (!cv.getContext) return;
+    var c = cv.getContext('2d'), U = 3;
+    function ell(cx, cy, rx, ry, col) { c.fillStyle = col; c.beginPath(); c.ellipse(cx * U, cy * U, rx * U, ry * U, 0, 0, Math.PI * 2); c.fill(); }
+    ell(19.5, 27, 16, 4, 'rgba(43,26,74,.24)');
+    ell(19.5, 18, 18.5, 13, '#3a2140');
+    ell(19.5, 18, 17.4, 12, '#ff9fb4');
+    ell(19.5, 20.5, 15.5, 9.5, '#ffc1c9');
+    ell(19.5, 18, 17.4, 12, '#ff9fb4');
+    ell(19.5, 17.4, 14.5, 8.6, '#3a2140');
+    ell(19.5, 17.4, 13.7, 7.8, '#fff1d2');
+    ell(19.5, 19.2, 12.5, 5.4, '#f3d9b0');
+    ell(19.5, 18.2, 12, 5.2, '#fff1d2');
+    ell(19.5, 18.4, 9.6, 5.4, '#3a2140');
+    ell(19.5, 18.4, 8.8, 4.6, '#cfe8c4');
+    ell(19.5, 20.2, 7.4, 2.6, '#b0d4aa');
+    ell(19.5, 18.0, 8.8, 4.6, '#cfe8c4');
+    ell(19.5, 19.3, 2.2, 1.6, '#fd5baa');
+    ell(17.1, 17.4, 1.0, 1.1, '#fd5baa'); ell(19.2, 16.6, 1.0, 1.1, '#fd5baa'); ell(21.4, 17.0, 1.0, 1.1, '#fd5baa');
+    c.fillStyle = '#fff1d2';
+    for (var i = 0; i < 6; i++) c.fillRect((6 + i * 5) * U, (12 + (i === 0 || i === 5 ? 1 : 0)) * U, 2 * U, 2);
+  }
+
+  var CAT_OBSTACLES = [
+    [36, 55, 62, 74], [53, 40, 75, 65], [68, 44, 80, 67], [19, 51, 31, 72], [24, 35, 40, 55], [33, 43, 37, 51]
+  ];
+  function catTarget() {
+    for (var tries = 0; tries < 40; tries++) {
+      var x = 27 + Math.random() * 46, y = 66 + Math.random() * 21;
+      var ok = Math.abs(x - CAT.x) + Math.abs(y - CAT.y) > 11;
+      for (var i = 0; ok && i < CAT_OBSTACLES.length; i++) {
+        var o = CAT_OBSTACLES[i];
+        if (x > o[0] - 3 && x < o[2] + 3 && y > o[1] - 4 && y < o[3] + 2) ok = false;
       }
-    });
-    ctx.fillStyle = '#ffd166'; ctx.fillRect(4 * px, 0, 4 * px, px);
+      if (ok) return { x: x, y: y };
+    }
+    return { x: 62, y: 72 };
   }
-  function buildSprite() {
-    var btn = M.qs('#sprite'); if (!btn) return;
-    var min = M.data.settings && M.data.settings.owner ? M.data.settings.owner.en.split(' ')[0] : 'Negar';
-    btn.setAttribute('aria-label', M.ui('greeting'));
-    btn.innerHTML = '<span class="bubble">' + M.esc(M.ui('helloBubble')) + '</span><canvas width="72" height="102"></canvas>';
-    drawSprite(M.qs('canvas', btn));
-    btn.addEventListener('click', function () {
-      Sfx.play('notify');
-      btn.classList.remove('is-jump'); void btn.offsetWidth; btn.classList.add('is-jump');
+  function catShow(frame) {
+    if (!CAT.cv || CAT.frame === frame) return;
+    CAT.frame = frame;
+    var c = CAT.cv.getContext('2d');
+    c.clearRect(0, 0, 72, 64);
+    c.drawImage(CAT.frames[frame], 0, 0);
+  }
+  function catPlace() {
+    if (!CAT.btn) return;
+    var room = M.qs('#room'); if (!room) return;
+    var rw = room.clientWidth, rh = room.clientHeight; if (!rw || !rh) return;
+    var w = rw * CAT_W / 100, h = w * CAT_ASPECT;
+    CAT.size = h;
+    CAT.left = Math.round(CAT.x / 100 * rw - w / 2);
+    CAT.top = Math.round(CAT.y / 100 * rh - h * 0.95);
+    CAT.btn.style.transform = 'translate3d(' + CAT.left + 'px,' + CAT.top + 'px,0)';
+  }
+  M.catRelayout = catPlace;
+  function catFace() { if (CAT.btn) CAT.btn.classList.toggle('is-flip', CAT.dir < 0); }
+  function catIdle(ms) {
+    CAT.state = 'sit';
+    catShow(0);
+    clearTimeout(CAT.timer);
+    if (M.prefersReduced() || document.hidden) return;
+    catFlick();
+    CAT.timer = setTimeout(catWalk, ms);
+  }
+  function catFlick() {
+    clearTimeout(CAT.flick);
+    if (CAT.state !== 'sit') return;
+    CAT.flick = setTimeout(function () {
+      if (CAT.state !== 'sit') return;
+      catShow(1);
+      setTimeout(function () { if (CAT.state === 'sit') catShow(0); catFlick(); }, 520);
+    }, 900 + Math.random() * 2200);
+  }
+  function catWalk() {
+    if (document.hidden || M.prefersReduced()) { catIdle(2600); return; }
+    var t = catTarget();
+    CAT.tx = t.x; CAT.ty = t.y;
+    CAT.dir = CAT.tx >= CAT.x ? 1 : -1; catFace();
+    CAT.state = 'walk';
+    clearTimeout(CAT.timer); clearTimeout(CAT.flick);
+    CAT.last = 0;
+    if (!CAT.raf) CAT.raf = requestAnimationFrame(catTick);
+  }
+  function catTick(now) {
+    if (CAT.state !== 'walk' || CAT.paused || document.hidden) { CAT.raf = 0; return; }
+    var room = M.qs('#room'); if (!room) { CAT.raf = 0; return; }
+    var dt = Math.min(60, CAT.last ? now - CAT.last : 16); CAT.last = now;
+    var dx = CAT.tx - CAT.x, dy = CAT.ty - CAT.y, dist = Math.sqrt(dx * dx + dy * dy);
+    var step = 6.5 * dt / 1000; /* percent of room width per second */
+    if (dist <= step || dist < 0.15) {
+      CAT.x = CAT.tx; CAT.y = CAT.ty;
+      catPlace(); CAT.raf = 0;
+      catIdle(1400 + Math.random() * 2800);
+      return;
+    }
+    CAT.x += dx / dist * step; CAT.y += dy / dist * step;
+    catPlace();
+    CAT.t += dt;
+    catShow(2 + (Math.floor(CAT.t / 120) % 4));
+    CAT.raf = requestAnimationFrame(catTick);
+  }
+  function catPause(on) {
+    CAT.paused = !!on;
+    if (!on && CAT.state === 'walk' && !CAT.raf) { CAT.last = 0; CAT.raf = requestAnimationFrame(catTick); }
+  }
+  function buildCat(room) {
+    CAT.frames = [catFrame('sit', 0), catFrame('sit', 1), catFrame('walk', 0), catFrame('walk', 1), catFrame('walk', 2), catFrame('walk', 3)];
+    var cfg = ((D.room || {}).objects || []).filter(function (o) { return o.action === 'cat'; })[0] || {};
+    var label = (cfg.label ? M.L(cfg.label) : 'Miso') + ' — ' + (cfg.hint ? M.L(cfg.hint) : M.ui('catHint'));
+    var btn = M.el('<button type="button" class="cat" id="cat" data-action="cat" aria-label="' + M.esc(label) + '"><span class="cat-body"><canvas width="72" height="64" aria-hidden="true"></canvas></span><span class="cat-meow" aria-hidden="true"></span></button>');
+    room.appendChild(btn);
+    CAT.btn = btn; CAT.cv = M.qs('canvas', btn); CAT.frame = -1;
+    if (CAT.ro) { CAT.ro.disconnect(); CAT.ro = null; }
+    CAT.x = 62; CAT.y = 67; CAT.dir = 1;
+    catShow(0); catFace(); catPlace();
+    if (typeof ResizeObserver !== 'undefined') {
+      CAT.ro = new ResizeObserver(function () { catPlace(); });
+      CAT.ro.observe(room);
+    }
+    /* start wandering after a short pause; no continuous timers while sitting */
+    clearTimeout(CAT.timer); clearTimeout(CAT.flick);
+    if (M.prefersReduced()) return;
+    CAT.state = 'sit';
+    CAT.timer = setTimeout(catWalk, 1600 + Math.random() * 1200);
+    catFlick();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) catPause(true); else catPause(false);
+  });
+  M.catReact = function () {
+    var btn = CAT.btn; if (!btn) return;
+    btn.classList.remove('is-hop'); void btn.offsetWidth; btn.classList.add('is-hop');
+    var meow = M.qs('.cat-meow', btn);
+    if (meow) {
+      meow.textContent = M.ui('meow');
       btn.classList.add('talk');
-      setTimeout(function () { btn.classList.remove('talk'); }, 2200);
-      M.toast(M.ui('greeting') + ' ✦');
-      ROOM.hiCount = (ROOM.hiCount || 0) + 1;
-      if (ROOM.hiCount === 3) { M.secret('Hello again! You found Miso’s little dance.'); btn.classList.add('is-jump'); }
-    });
-  }
+      clearTimeout(CAT.meowTimer);
+      CAT.meowTimer = setTimeout(function () { btn.classList.remove('talk'); }, 900);
+    }
+    /* the cat stops, looks at the visitor, then goes back to wandering */
+    if (CAT.state === 'walk') { CAT.tx = CAT.x; CAT.ty = CAT.y; catIdle(1600 + Math.random() * 1200); }
+  };
 
   /* ---------- secret helper ---------- */
   M.secret = function (msg) {
@@ -450,7 +658,7 @@
   M.buildRoom = function () {
     var root = M.qs('#miso-app'); if (!root) return;
     var roomCfg = D.room || {};
-    var hotspots = (roomCfg.objects || []).filter(function (o) { return o.enabled !== false; }).map(function (o, i) {
+    var hotspots = (roomCfg.objects || []).filter(function (o) { return o.enabled !== false && o.action !== 'cat'; }).map(function (o, i) {
       var low = (o.y + o.h / 2) > 58 ? ' is-low' : '';
       var marker = o.sprite ? '<img class="hotspot-sprite" src="' + M.esc(M.url(o.sprite)) + '" alt="" aria-hidden="true">' : '<span class="dot" aria-hidden="true"></span>';
       return '<button type="button" class="hotspot' + low + '" data-action="' + M.esc(o.action) + '" data-id="' + M.esc(o.id) + '" ' +
@@ -467,23 +675,24 @@
       '<div class="lamp-glow"></div>' +
       '<div class="curtain curtain--l"></div><div class="curtain curtain--r"></div>' +
       '<div class="room-mood"></div>' +
-      '<canvas class="weather-canvas" id="weather-canvas" aria-hidden="true"></canvas>' +
+      '<div class="weather-pane weather-pane--l" aria-hidden="true"><span class="weather-glass"></span><canvas></canvas></div>' +
+      '<div class="weather-pane weather-pane--r" aria-hidden="true"><span class="weather-glass"></span><canvas></canvas></div>' +
       '<div class="hotspots" role="group" aria-label="' + M.esc(M.lang === 'fa' ? 'اشیای قابل کلیک اتاق' : 'Interactive room objects') + '">' + hotspots + '</div>' +
-      '<button type="button" class="sprite" id="sprite" aria-label="' + M.esc(M.ui('greeting')) + '"></button>' +
       '<div class="phase-pill">' +
         '<span class="chip" data-phase-label>' + M.esc(M.ui(M.phase)) + '</span>' +
         '<span class="chip" data-weather-label>' + M.esc(M.ui(M.weather)) + '</span>' +
       '</div>';
     var bg = M.qs('#room-bg', room);
     bg.src = M.url(M.phase === 'night' && roomCfg.backgroundNight ? roomCfg.backgroundNight : (roomCfg.background || 'assets/img/room/room.webp'));
-    buildSprite();
+    buildCatBed(room);
+    buildCat(room);
     M.applyPhase(M.phase, true);
     M.applyLamp(M.lampOn);
     M.applyWeather(M.weather, true);
     M.applyCurtains(ROOM.curtains, true);
 
     room.addEventListener('click', function (e) {
-      var hs = e.target.closest('.hotspot'); if (!hs) return;
+      var hs = e.target.closest('.hotspot, .cat'); if (!hs) return;
       var action = hs.getAttribute('data-action');
       if (action === 'music') { M.toggleMusic(); return; }
       Sfx.play('object');
@@ -540,6 +749,16 @@
   };
   M.onLangChange = function () {
     if (M._booting) return;
+    /* close every open overlay so nothing stays in the old language */
+    if (M.qs('#miso-modal .modal-root')) M.closeModal();
+    var lbx = M.qs('#lightbox'); if (lbx) { lbx.classList.remove('is-open'); lbx.innerHTML = ''; }
+    var drw = M.qs('#drawer'); if (drw) { drw.classList.remove('is-open'); drw.innerHTML = ''; }
+    var osx = M.qs('#os'); if (osx) { osx.classList.remove('is-open'); }
+    var popx = M.qs('#miso-pop'); if (popx) popx.innerHTML = '';
+    document.body.classList.remove('miso-lock');
+    if (CAT.raf) { cancelAnimationFrame(CAT.raf); CAT.raf = 0; }
+    clearTimeout(CAT.timer); clearTimeout(CAT.flick); clearTimeout(CAT.meowTimer);
+    if (CAT.ro) { CAT.ro.disconnect(); CAT.ro = null; }
     M._noEntrance = true;
     M.buildChrome();
     M._noEntrance = false;
@@ -590,6 +809,14 @@
     document.addEventListener('pointerdown', first); document.addEventListener('keydown', first);
     // hash deep links (#os, #os/photography, #work, #about, #hello, #gallery)
     if (M.route) setTimeout(function () { M.route(); }, 60);
+    if (!M._resizeBound) {
+      M._resizeBound = true;
+      var rz;
+      window.addEventListener('resize', function () {
+        clearTimeout(rz);
+        rz = setTimeout(function () { if (M.weather && M.weather !== 'clear' && M.weatherLoop) M.weatherLoop(); }, 160);
+      });
+    }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', M.boot); else M.boot();
 })();
