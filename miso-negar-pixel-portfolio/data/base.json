@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "settings": {
+    "siteName": {"en": "Miso", "fa": "میسو"},
+    "brandName": "Miso",
+    "owner": {"en": "Negar Zahed", "fa": "نگار زاهد"},
+    "title": {"en": "UI/UX Designer | Digital Experience Designer | Web Designer | Frontend Developer | Visual Artist", "fa": "طراح UI/UX | طراح تجربه دیجیتال | طراح وب | توسعه‌دهنده فرانت‌اند | هنرمند تجسمی"},
+    "intro": {"en": "I design, create, and build digital experiences where creativity meets technology.", "fa": "تجربه‌های دیجیتال را طراحی، خلق و پیاده‌سازی می‌کنم؛ جایی که خلاقیت به فناوری می‌رسد."},
+    "bio": {
+      "en": "I'm Negar Zahed, a UI/UX and interaction designer who believes the best design is invisible — it simply works. With a background in Graphic Design (diploma), Networking (associate degree) and Computer Science (bachelor's), I bring a technical-creative view to every project. I work across Figma, Framer, WordPress and front-end code, and I use AI tools where they make the work sharper while the decisions stay mine. I also taught English for about 2.5 years and hold a TTC certificate, which shaped how I explain and structure ideas clearly.",
+      "fa": "من نگار زاهد هستم؛ طراح رابط و تجربه کاربری و تعامل. باور دارم بهترین طراحی نامرئی است — فقط کار می‌کند. با پیش‌زمینه گرافیک (دیپلم)، شبکه (کاردانی) و علوم کامپیوتر (کارشناسی)، نگاه فنی و خلاقانه‌ای به هر پروژه می‌آورم. با فیگما، فیمر، وردپرس و کدنویسی فرانت‌اند کار می‌کنم و از ابزارهای هوش مصنوعی جایی که کار را دقیق‌تر می‌کند استفاده می‌کنم؛ تصمیم‌ها از آن خودم می‌مانند. حدود ۲.۵ سال انگلیسی تدریس کرده‌ام و مدرک TTC دارم؛ این تجربه شکل توضیح و ساختاردهی ایده‌ها در طراحی من را ساخته است."
+    },
+    "location": {"en": "Tehran, Iran", "fa": "تهران، ایران"},
+    "availability": {"en": "Available for work & scholarship", "fa": "آماده همکاری و بورس تحصیلی"},
+    "email": "zahednegar@gmail.com",
+    "phone": "+989372071694",
+    "website": "https://negarportfolio.ir/",
+    "galleryUrl": "https://negarportfolio.ir/gallery/",
+    "github": "https://github.com/zahednegar-hub",
+    "linkedin": "",
+    "values": [
+      {"title": {"en": "Clarity over decoration", "fa": "شفافیت پیش از تزئین"}, "text": {"en": "An interface should be understandable before it is impressive.", "fa": "رابط باید پیش از چشمگیر بودن، قابل فهم باشد."}},
+      {"title": {"en": "Design and code, together", "fa": "طراحی و کد، در کنار هم"}, "text": {"en": "Knowing how something is built changes how I design it.", "fa": "این‌که می‌دانم چیزی چگونه ساخته می‌شود، طراحی‌ام را واقع‌گرایانه‌تر می‌کند."}},
+      {"title": {"en": "Motion with a reason", "fa": "حرکت با دلیل"}, "text": {"en": "Animation should explain a state or a relationship, not ask for attention.", "fa": "انیمیشن باید یک وضعیت یا رابطه را توضیح دهد، نه توجه بگیرد."}},
+      {"title": {"en": "AI supports the craft", "fa": "هوش مصنوعی پشتیبان مهارت"}, "text": {"en": "AI speeds up exploration and code. It does not replace the craft.", "fa": "هوش مصنوعی کاوش و کدنویسی را سریع‌تر می‌کند، اما جای مهارت را نمی‌گیرد."}}
+    ],
+    "process": [
+      {"title": {"en": "Understand", "fa": "درک"}, "text": {"en": "Clarify the problem, the audience and the constraints.", "fa": "مسئله، مخاطب و محدودیت‌ها را روشن می‌کنم."}},
+      {"title": {"en": "Structure", "fa": "ساختار"}, "text": {"en": "Organize content and flows before any visual style.", "fa": "محتوا و مسیر کاربر را پیش از سبک بصری سازمان می‌دهم."}},
+      {"title": {"en": "Design", "fa": "طراحی"}, "text": {"en": "Explore directions, then refine one into a high-fidelity prototype.", "fa": "جهت‌ها را بررسی و یکی را به پروتوتایپ دقیق تبدیل می‌کنم."}},
+      {"title": {"en": "Refine & Deliver", "fa": "پرداخت و تحویل"}, "text": {"en": "Polish states and details, then hand off files or working code.", "fa": "وضعیت‌ها و جزئیات را کامل و فایل یا کد کارآمد تحویل می‌دهم."}}
+    ]
+  },
+  "defaultLang": "en",
+  "phase": "sunset",
+  "weather": "clear",
+  "lampOn": true,
+  "palette": {
+    "bg": "#efe9ff",
+    "wall": "#ffc1b9",
+    "wallLeft": "#ffe5cc",
+    "floor": "#efc6c9",
+    "furniture": "#afd4a5",
+    "furnitureDark": "#61ae94",
+    "window": "#ffad72",
+    "windowSky": "#fff0b8",
+    "curtain": "#ffbbb7",
+    "osBg": "#ffc8e0",
+    "osFrame": "#e9e6c8",
+    "osTitle": "#d9a7c7",
+    "ink": "#2b1a4a",
+    "accent": "#fd5baa",
+    "accent2": "#ffd166",
+    "text": "#2b1a4a",
+    "icon": "#2b1a4a"
+  },
+  "presets": [
+    {"name": {"en": "Miso Sunset", "fa": "غروب میسو"}, "colors": {"bg": "#efe9ff", "wall": "#ffc1b9", "wallLeft": "#ffe5cc", "floor": "#efc6c9", "furniture": "#afd4a5", "furnitureDark": "#61ae94", "window": "#ffad72", "windowSky": "#fff0b8", "curtain": "#ffbbb7", "osBg": "#ffc8e0", "osFrame": "#e9e6c8", "osTitle": "#d9a7c7", "ink": "#2b1a4a", "accent": "#fd5baa", "accent2": "#ffd166", "text": "#2b1a4a", "icon": "#2b1a4a"}},
+    {"name": {"en": "Lavender Morning", "fa": "صبح اسطوخودوسی"}, "colors": {"bg": "#f1ecff", "wall": "#d9c8ff", "wallLeft": "#f2e8ff", "floor": "#e3d8f7", "furniture": "#c9e4de", "furnitureDark": "#6aa9a3", "window": "#bfe3ff", "windowSky": "#fff6d6", "curtain": "#e2d4ff", "osBg": "#e4d6ff", "osFrame": "#f3f0da", "osTitle": "#c9b8ee", "ink": "#241a45", "accent": "#8f6bff", "accent2": "#ffd166", "text": "#241a45", "icon": "#241a45"}},
+    {"name": {"en": "Matcha Cream", "fa": "کرم ماچا"}, "colors": {"bg": "#eef3e4", "wall": "#e8dcc0", "wallLeft": "#f6efdc", "floor": "#e9dcc4", "furniture": "#a8cf9a", "furnitureDark": "#5a8f62", "window": "#ffcf8a", "windowSky": "#fff3c4", "curtain": "#cadba8", "osBg": "#dcebc6", "osFrame": "#f4f0d8", "osTitle": "#b9cfa0", "ink": "#2a2a1c", "accent": "#e07a5f", "accent2": "#ffd166", "text": "#2a2a1c", "icon": "#2a2a1c"}},
+    {"name": {"en": "Strawberry Soda", "fa": "سودا توت‌فرنگی"}, "colors": {"bg": "#fff0f3", "wall": "#ffb3c1", "wallLeft": "#ffe0e6", "floor": "#ffd6de", "furniture": "#b8e0d2", "furnitureDark": "#5aa897", "window": "#ff9e7a", "windowSky": "#ffe9b8", "curtain": "#ffc2d1", "osBg": "#ffd0dd", "osFrame": "#fff3d6", "osTitle": "#f3a8bd", "ink": "#3a1730", "accent": "#ff4d8d", "accent2": "#ffd166", "text": "#3a1730", "icon": "#3a1730"}}
+  ],
+  "sound": {"enabled": true, "master": 0.5, "music": false, "musicVolume": 0.25, "fx": {"click": 1, "open": 1, "close": 1, "boot": 1, "notify": 1, "success": 1, "secret": 1, "object": 1, "menu": 1}},
+  "typography": {"font": "pixel", "scale": 1, "roomScale": 1},
+  "seo": {
+    "title": "Miso — Negar Zahed | Interactive Pixel Portfolio",
+    "description": "Step into Miso, the interactive pixel-art room and portfolio of Negar Zahed: UI/UX designer, web designer, frontend developer, photographer and visual artist.",
+    "ogImage": "",
+    "favicon": ""
+  },
+  "room": {
+    "background": "assets/img/room/room-cut.webp",
+    "backgroundNight": "",
+    "objects": [
+      {"id": "computer", "label": {"en": "Computer", "fa": "کامپیوتر"}, "hint": {"en": "Boot Miso OS", "fa": "اجرای سیستم‌عامل میسو"}, "action": "computer", "x": 25.5, "y": 37, "w": 12.5, "h": 16, "enabled": true},
+      {"id": "shelf", "label": {"en": "Bookshelf", "fa": "قفسه کتاب"}, "hint": {"en": "Education, experience & certificates", "fa": "تحصیلات، تجربه و مدارک"}, "action": "library", "x": 21, "y": 53, "w": 8.5, "h": 17, "enabled": true},
+      {"id": "moodboard", "label": {"en": "Mood Board", "fa": "تخته ایده"}, "hint": {"en": "How I think and work", "fa": "چطور فکر و کار می‌کنم"}, "action": "moodboard", "x": 23.5, "y": 27.5, "w": 10.5, "h": 14.5, "enabled": true},
+      {"id": "lamp", "label": {"en": "Lamp", "fa": "چراغ"}, "hint": {"en": "Light & time of day", "fa": "نور و زمان روز"}, "action": "lamp", "x": 49, "y": 22, "w": 7.5, "h": 30, "enabled": true},
+      {"id": "windowLeft", "label": {"en": "Curtains", "fa": "پرده‌ها"}, "hint": {"en": "Open curtains & change weather", "fa": "باز کردن پرده و تغییر آب‌وهوا"}, "action": "window", "x": 37.5, "y": 11, "w": 11, "h": 32, "enabled": true},
+      {"id": "windowRight", "label": {"en": "Window", "fa": "پنجره"}, "hint": {"en": "Weather & sky", "fa": "آب‌وهوا و آسمان"}, "action": "window", "x": 53, "y": 13.5, "w": 10.5, "h": 26, "enabled": true},
+      {"id": "frame", "label": {"en": "Picture Frame", "fa": "قاب عکس"}, "hint": {"en": "View a photograph", "fa": "دیدن یک عکس"}, "action": "frame", "x": 66.5, "y": 27, "w": 8.5, "h": 15, "enabled": true},
+      {"id": "sofa", "label": {"en": "Sofa", "fa": "مبل"}, "hint": {"en": "Contact Negar", "fa": "ارتباط با نگار"}, "action": "contact", "x": 55, "y": 41, "w": 18, "h": 22, "enabled": true},
+      {"id": "plant", "label": {"en": "Plant", "fa": "گیاه"}, "hint": {"en": "Say hi and help it grow", "fa": "سلام کن و کمکش کن رشد کند"}, "action": "plant", "x": 71, "y": 46, "w": 8.5, "h": 18, "enabled": true},
+      {"id": "coffee", "label": {"en": "Coffee Table", "fa": "میز جلومبلی"}, "hint": {"en": "What I'm open to", "fa": "چه فرصت‌هایی را می‌پذیرم"}, "action": "coffee", "x": 38, "y": 55.5, "w": 22, "h": 17, "enabled": true},
+      {"id": "cat", "label": {"en": "Miso the Cat", "fa": "میسو گربه"}, "hint": {"en": "Pet the cat", "fa": "نوازش گربه"}, "action": "cat", "x": 60.5, "y": 65, "w": 7.5, "h": 10.5, "enabled": true},
+      {"id": "radio", "label": {"en": "Radio", "fa": "رادیو"}, "hint": {"en": "Toggle background music", "fa": "روشن/خاموش کردن موسیقی"}, "action": "music", "x": 22.5, "y": 47.5, "w": 5.5, "h": 6.5, "enabled": true}
+    ],
+    "frames": ["quiet-light", "amber-bottle", "concrete-ascent", "dune-ridges"]
+  },
+  "apps": [
+    {"id": "portfolio", "name": {"en": "My Portfolio", "fa": "پورتفولیوی من"}, "icon": "folder", "kind": "portfolio", "desc": {"en": "Everything in one place", "fa": "همه‌چیز در یک جا"}},
+    {"id": "about", "name": {"en": "About Me", "fa": "درباره من"}, "icon": "note", "kind": "about", "desc": {"en": "Who is Negar?", "fa": "نگار کیست؟"}},
+    {"id": "resume", "name": {"en": "My Resume", "fa": "رزومه من"}, "icon": "doc", "kind": "resume", "desc": {"en": "Experience & education", "fa": "تجربه و تحصیلات"}},
+    {"id": "skills", "name": {"en": "My Skills", "fa": "مهارت‌های من"}, "icon": "chart", "kind": "skills", "desc": {"en": "What I can do", "fa": "چه کاری می‌توانم بکنم"}},
+    {"id": "graphic", "name": {"en": "Graphic Design", "fa": "طراحی گرافیک"}, "icon": "palette", "kind": "graphic", "desc": {"en": "Visual identity & art direction", "fa": "هویت بصری و هدایت هنری"}},
+    {"id": "photography", "name": {"en": "Photography", "fa": "عکاسی"}, "icon": "camera", "kind": "photography", "desc": {"en": "N GALLERY collection", "fa": "مجموعه N GALLERY"}},
+    {"id": "painting", "name": {"en": "Painting & Illustration", "fa": "نقاشی و تصویرسازی"}, "icon": "brush", "kind": "painting", "desc": {"en": "Sketchbook & experiments", "fa": "دفتر طراحی و آزمون‌ها"}},
+    {"id": "uiux", "name": {"en": "UI/UX Design", "fa": "طراحی UI/UX"}, "icon": "layout", "kind": "uiux", "desc": {"en": "Interfaces & journeys", "fa": "رابط‌ها و مسیر کاربر"}},
+    {"id": "webdev", "name": {"en": "Web Development", "fa": "توسعه وب"}, "icon": "code", "kind": "webdev", "desc": {"en": "Front-end & interactive builds", "fa": "فرانت‌اند و تجربه‌های تعاملی"}},
+    {"id": "projects", "name": {"en": "My Projects", "fa": "پروژه‌های من"}, "icon": "folder", "kind": "projects", "desc": {"en": "Case studies", "fa": "مطالعات موردی"}},
+    {"id": "ailab", "name": {"en": "AI & Creative Lab", "fa": "آزمایشگاه هوش مصنوعی"}, "icon": "chip", "kind": "ailab", "desc": {"en": "AI supports the craft", "fa": "هوش مصنوعی پشتیبان مهارت"}},
+    {"id": "services", "name": {"en": "Services", "fa": "خدمات"}, "icon": "star", "kind": "services", "desc": {"en": "How I can help", "fa": "چطور می‌توانم کمک کنم"}},
+    {"id": "contact", "name": {"en": "Contact Me", "fa": "ارتباط با من"}, "icon": "mail", "kind": "contact", "desc": {"en": "Say hello", "fa": "سلام کن"}}
+  ],
+  "library": {
+    "education": [
+      {"title": {"en": "Bachelor's Degree in Computer Science", "fa": "کارشناسی علوم کامپیوتر"}, "meta": {"en": "Degree", "fa": "مدرک کارشناسی"}, "text": {"en": "A technical foundation in software, systems and problem solving.", "fa": "پایه‌ای فنی در نرم‌افزار، سیستم‌ها و حل مسئله."}},
+      {"title": {"en": "Associate Degree in Networking", "fa": "کاردانی شبکه"}, "meta": {"en": "Degree", "fa": "مدرک کاردانی"}, "text": {"en": "Networks, infrastructure and how systems connect.", "fa": "شبکه‌ها، زیرساخت و نحوه اتصال سیستم‌ها."}},
+      {"title": {"en": "Graphic Design Diploma", "fa": "دیپلم گرافیک"}, "meta": {"en": "Diploma", "fa": "دیپلم"}, "text": {"en": "Typography, composition and visual thinking.", "fa": "تایپوگرافی، ترکیب‌بندی و تفکر بصری."}},
+      {"title": {"en": "TTC — Teacher Training Course", "fa": "مدرک TTC — دوره تربیت مدرس"}, "meta": {"en": "Certificate", "fa": "گواهی"}, "text": {"en": "English teaching training; about 2.5 years of teaching experience.", "fa": "آموزش تدریس انگلیسی؛ حدود ۲.۵ سال تجربه تدریس."}}
+    ],
+    "experience": [
+      {"title": {"en": "UI/UX Designer", "fa": "طراح UI/UX"}, "meta": {"en": "Aras Foolad International Steel · 1 Tir 1404 (June 2025) – Present", "fa": "آرس فولاد بین‌المللی · ۱ تیر ۱۴۰۴ تاکنون"}, "text": {"en": "Designing interfaces and user flows for internal and customer-facing products.", "fa": "طراحی رابط و مسیر کاربر برای محصولات داخلی و مشتری‌محور."}},
+      {"title": {"en": "UI/UX Design Intern", "fa": "کارآموز طراحی UI/UX"}, "meta": {"en": "Fekr-e-Modern Digital Marketing Agency · 2024", "fa": "آژانس دیجیتال مارکتینگ فکر مدرن · ۲۰۲۴"}, "text": {"en": "Supported research, wireframes and visual design for client campaigns.", "fa": "همراهی در پژوهش، وایرفریم و طراحی بصری کمپین‌های مشتریان."}},
+      {"title": {"en": "Freelance UI/UX Designer", "fa": "طراح UI/UX فریلنس"}, "meta": {"en": "Independent projects · 2023 – Present", "fa": "پروژه‌های مستقل · ۲۰۲۳ تاکنون"}, "text": {"en": "End-to-end design for websites and digital products with Figma, Framer and AI-assisted tools.", "fa": "طراحی سرتاسری وب‌سایت و محصول دیجیتال با فیگما، فیمر و ابزارهای هوش مصنوعی."}},
+      {"title": {"en": "English Language Teacher", "fa": "مدرس زبان انگلیسی"}, "meta": {"en": "Private teaching · about 2.5 years · TTC certified", "fa": "تدریس خصوصی · حدود ۲.۵ سال · دارای TTC"}, "text": {"en": "Teaching English and English-to-Persian translation practice.", "fa": "تدریس زبان انگلیسی و تمرین ترجمه انگلیسی به فارسی."}}
+    ],
+    "certificates": [
+      {"title": {"en": "Claude Code Foundations", "fa": "Claude Code Foundations"}, "issuer": "Claude Academy · Anthropic", "id": "16fb6751b581c670a35ee6f7bf38380b", "url": "https://academy.claude.com/verify/16fb6751b581c670a35ee6f7bf38380b"},
+      {"title": {"en": "Claude Essentials", "fa": "Claude Essentials"}, "issuer": "Claude Academy · Anthropic", "id": "244006b99e5afe7b9d1080b65219263d", "url": "https://academy.claude.com/verify/244006b99e5afe7b9d1080b65219263d"},
+      {"title": {"en": "Claude Academy — Course completion certificate", "fa": "آکادمی کلود — گواهی تکمیل دوره"}, "issuer": "Claude Academy · Anthropic", "id": "56a61461742d64b5ea48175e221cf8d8", "url": "https://academy.claude.com/verify/56a61461742d64b5ea48175e221cf8d8"},
+      {"title": {"en": "Claude Academy — Course completion certificate", "fa": "آکادمی کلود — گواهی تکمیل دوره"}, "issuer": "Claude Academy · Anthropic", "id": "37f114789c182e81cbd92ab7a9503cde", "url": "https://academy.claude.com/verify/37f114789c182e81cbd92ab7a9503cde"},
+      {"title": {"en": "Claude Academy — Course completion certificate", "fa": "آکادمی کلود — گواهی تکمیل دوره"}, "issuer": "Claude Academy · Anthropic", "id": "c83170d89665379a0199539d256421dd", "url": "https://academy.claude.com/verify/c83170d89665379a0199539d256421dd"},
+      {"title": {"en": "Claude Academy — Course completion certificate", "fa": "آکادمی کلود — گواهی تکمیل دوره"}, "issuer": "Claude Academy · Anthropic", "id": "7b0a9a3b88bcf1d471d475cf245b96d2", "url": "https://academy.claude.com/verify/7b0a9a3b88bcf1d471d475cf245b96d2"}
+    ],
+    "designTools": ["Figma", "Framer", "WordPress", "Adobe Creative Tools", "AI-assisted design tools"],
+    "devStack": ["HTML5", "CSS3", "JavaScript", "React", "PHP", "MySQL", "Three.js", "WebGL", "WordPress Theme API"],
+    "interests": [
+      {"en": "Photography & visual studies", "fa": "عکاسی و مطالعات بصری"},
+      {"en": "Typography & editorial design", "fa": "تایپوگرافی و طراحی سرمقاله"},
+      {"en": "Illustration & sketchbooks", "fa": "تصویرسازی و دفتر طراحی"},
+      {"en": "Interactive 3D & WebGL", "fa": "تجربه‌های سه‌بعدی و WebGL"},
+      {"en": "English teaching & translation", "fa": "تدریس انگلیسی و ترجمه"},
+      {"en": "Reading about design & AI", "fa": "خواندن درباره طراحی و هوش مصنوعی"}
+    ],
+    "roadmap": [
+      {"title": {"en": "Interaction design studies", "fa": "مطالعات طراحی تعامل"}, "text": {"en": "Preparing for a scholarship in Interaction Design abroad.", "fa": "آماده‌سازی برای بورس تحصیلی طراحی تعامل در خارج."}},
+      {"title": {"en": "Deeper 3D & WebGL", "fa": "تعمیق سه‌بعدی و WebGL"}, "text": {"en": "More experimental, spatial web experiences with Three.js.", "fa": "تجربه‌های وب فضایی و آزمایشی بیشتر با Three.js."}},
+      {"title": {"en": "Design systems at scale", "fa": "سیستم‌های طراحی در مقیاس"}, "text": {"en": "Building reusable component languages for product teams.", "fa": "ساخت زبان‌های مؤلفه‌ای قابل استفاده برای تیم‌های محصول."}},
+      {"title": {"en": "Responsible AI workflow", "fa": "جریان کار مسئولانه با هوش مصنوعی"}, "text": {"en": "Using AI for research and prototyping with clear judgement.", "fa": "استفاده از هوش مصنوعی برای پژوهش و پروتوتایپ با قضاوت روشن."}}
+    ]
+  },
+  "skills": [
+    {"title": {"en": "UI/UX & Interaction Design", "fa": "طراحی UI/UX و تعامل"}, "items": [{"en": "User Interface Design", "fa": "طراحی رابط کاربری"}, {"en": "User Experience Design", "fa": "طراحی تجربه کاربری"}, {"en": "Interaction Design", "fa": "طراحی تعامل"}, {"en": "UX Research", "fa": "پژوهش تجربه کاربر"}, {"en": "Information Architecture", "fa": "معماری اطلاعات"}, {"en": "User Journey", "fa": "مسیر کاربر"}, {"en": "Wireframing", "fa": "وایرفریم"}, {"en": "Prototyping", "fa": "پروتوتایپ"}, {"en": "Figma", "fa": "فیگما"}, {"en": "Design Systems", "fa": "سیستم‌های طراحی"}, {"en": "Responsive Design", "fa": "طراحی واکنش‌گرا"}]},
+    {"title": {"en": "Graphic Design", "fa": "طراحی گرافیک"}, "items": [{"en": "Graphic Design", "fa": "طراحی گرافیک"}, {"en": "Visual Identity", "fa": "هویت بصری"}, {"en": "Brand Design", "fa": "طراحی برند"}, {"en": "Poster Design", "fa": "طراحی پوستر"}, {"en": "Typography", "fa": "تایپوگرافی"}, {"en": "Digital Art", "fa": "هنر دیجیتال"}, {"en": "Editorial Design", "fa": "طراحی سرمقاله"}, {"en": "Creative Composition", "fa": "ترکیب‌بندی خلاق"}]},
+    {"title": {"en": "Photography", "fa": "عکاسی"}, "items": [{"en": "Photography", "fa": "عکاسی"}, {"en": "Portrait Photography", "fa": "عکاسی پرتره"}, {"en": "Conceptual Photography", "fa": "عکاسی مفهومی"}, {"en": "Fine Art Photography", "fa": "عکاسی هنرهای زیبا"}, {"en": "Visual Studies", "fa": "مطالعات بصری"}, {"en": "Creative Direction", "fa": "هدایت خلاقیت"}]},
+    {"title": {"en": "Web Design & Development", "fa": "طراحی و توسعه وب"}, "items": [{"en": "Web Design", "fa": "طراحی وب"}, {"en": "Frontend Development", "fa": "توسعه فرانت‌اند"}, {"en": "HTML", "fa": "HTML"}, {"en": "CSS", "fa": "CSS"}, {"en": "JavaScript", "fa": "JavaScript"}, {"en": "React", "fa": "React"}, {"en": "WordPress", "fa": "وردپرس"}, {"en": "PHP", "fa": "PHP"}, {"en": "MySQL", "fa": "MySQL"}, {"en": "WebGL", "fa": "WebGL"}, {"en": "Three.js", "fa": "Three.js"}, {"en": "Responsive Interfaces", "fa": "رابط‌های واکنش‌گرا"}, {"en": "Interactive Experiences", "fa": "تجربه‌های تعاملی"}, {"en": "AI-Assisted Development", "fa": "توسعه با کمک هوش مصنوعی"}]},
+    {"title": {"en": "AI & Creative Workflow", "fa": "هوش مصنوعی و جریان کار خلاق"}, "items": [{"en": "Research & Discovery", "fa": "پژوهش و کشف"}, {"en": "Content Structuring", "fa": "ساختاردهی محتوا"}, {"en": "AI-Assisted Design", "fa": "طراحی با کمک هوش مصنوعی"}, {"en": "Frontend Development", "fa": "توسعه فرانت‌اند"}, {"en": "Workflow Automation", "fa": "اتوماسیون جریان کار"}, {"en": "Prototyping", "fa": "پروتوتایپ"}, {"en": "Creative Exploration", "fa": "کاوش خلاق"}]}
+  ],
+  "services": [
+    {"title": {"en": "UX & UI Design", "fa": "طراحی UX و UI"}, "text": {"en": "From wireframe to detailed Figma files with clear hierarchy, spacing and states, ready for handoff.", "fa": "از وایرفریم تا فایل دقیق فیگما با سلسله‌مراتب، فاصله‌گذاری و وضعیت‌های روشن و آماده تحویل."}},
+    {"title": {"en": "Interactive Web Builds", "fa": "ساخت وب تعاملی"}, "text": {"en": "Responsive websites with HTML, CSS and JavaScript, where motion and interaction carry meaning.", "fa": "وب‌سایت‌های واکنش‌گرا با HTML، CSS و JavaScript که در آن‌ها حرکت و تعامل معنا دارند."}},
+    {"title": {"en": "Visual & Brand Design", "fa": "طراحی بصری و برند"}, "text": {"en": "Visual identities and digital assets built on a clear palette, type system and component language.", "fa": "هویت بصری و دارایی‌های دیجیتال بر پایه پالت، تایپوگرافی و زبان مؤلفه‌ای روشن."}},
+    {"title": {"en": "UX Research & Structure", "fa": "پژوهش و ساختار UX"}, "text": {"en": "Competitive analysis, information architecture and persona work before visual design begins.", "fa": "تحلیل رقبا، معماری اطلاعات و پرسونا پیش از شروع طراحی بصری."}},
+    {"title": {"en": "AI-Assisted Development", "fa": "توسعه با کمک هوش مصنوعی"}, "text": {"en": "Faster front-end implementation and exploration while structure and design direction stay with me.", "fa": "پیاده‌سازی و کاوش سریع‌تر فرانت‌اند، در حالی که ساختار و جهت طراحی نزد من می‌ماند."}}
+  ],
+  "aiLab": {
+    "statement": {"en": "AI supports the craft. It doesn't replace it.", "fa": "هوش مصنوعی پشتیبان مهارت است؛ جای آن را نمی‌گیرد."},
+    "text": {"en": "I study AI tools properly so I can use them responsibly: research faster, prototype more directions and ship cleaner front-end, while the design decisions stay mine.", "fa": "ابزارهای هوش مصنوعی را درست یاد می‌گیرم تا مسئولانه استفاده کنم: پژوهش سریع‌تر، پروتوتایپ چند جهت و فرانت‌اند تمیزتر، در حالی که تصمیم طراحی از آن خودم است."},
+    "steps": [
+      {"title": {"en": "Research & discovery", "fa": "پژوهش و کشف"}, "text": {"en": "Mapping a domain, competitors and user questions before structure is decided.", "fa": "نگاشت حوزه، رقبا و پرسش‌های کاربر پیش از تعیین ساختار."}},
+      {"title": {"en": "Content structuring", "fa": "ساختاردهی محتوا"}, "text": {"en": "Turning raw material into information architecture, page outlines and clear copy.", "fa": "تبدیل مواد خام به معماری اطلاعات، رئوس صفحات و متن روشن."}},
+      {"title": {"en": "AI-assisted design & prototyping", "fa": "طراحی و پروتوتایپ با کمک هوش مصنوعی"}, "text": {"en": "Exploring more layout and interaction directions early, then refining one by hand.", "fa": "بررسی جهت‌های بیشتر چیدمان و تعامل، سپس پرداخت دستی یکی از آن‌ها."}},
+      {"title": {"en": "AI-assisted front-end development", "fa": "توسعه فرانت‌اند با کمک هوش مصنوعی"}, "text": {"en": "Building, debugging and reviewing code faster, with every line checked and understood.", "fa": "ساخت، اشکال‌زدایی و بازبینی سریع‌تر کد، با بررسی و فهم هر خط."}},
+      {"title": {"en": "Workflow automation", "fa": "اتوماسیون جریان کار"}, "text": {"en": "Automating repetitive steps so more time goes into creative problem solving.", "fa": "خودکارسازی گام‌های تکراری تا وقت بیشتری برای حل خلاقانه مسئله بماند."}}
+    ]
+  },
+  "translation": {
+    "title": {"en": "English Teaching & Translation", "fa": "تدریس انگلیسی و ترجمه"},
+    "text": {"en": "About 2.5 years of English language teaching with a TTC certificate, plus English-to-Persian translation practice. Clear structure and plain language are the core of both.", "fa": "حدود ۲.۵ سال تدریس زبان انگلیسی با مدرک TTC و تمرین ترجمه انگلیسی به فارسی. ساختار روشن و زبان ساده، هسته هر دو است."},
+    "items": [
+      {"en": "English language teaching (about 2.5 years)", "fa": "تدریس زبان انگلیسی (حدود ۲.۵ سال)"},
+      {"en": "TTC certified teacher training", "fa": "مدرک تربیت مدرس TTC"},
+      {"en": "English → Persian translation practice", "fa": "ترجمه انگلیسی به فارسی"},
+      {"en": "Clear explanations & structured content", "fa": "توضیح روشن و محتوای ساختارمند"}
+    ],
+    "note": {"en": "Published translation samples are not shown here.", "fa": "نمونه‌های ترجمه منتشرشده در اینجا نمایش داده نمی‌شود."}
+  },
+  "contact": {
+    "heading": {"en": "Tell me about your next project", "fa": "از پروژه بعدی‌ات بگو"},
+    "text": {"en": "Reach out by email or phone, or take a look at my code on GitHub. I'm open to freelance work, collaboration and scholarship opportunities in Interaction Design.", "fa": "با ایمیل یا تلفن در تماس باش، یا کدهایم را در گیت‌هاب ببین. آماده همکاری فریلنس، پروژه مشترک و فرصت‌های بورس طراحی تعامل هستم."}
+  }
+}

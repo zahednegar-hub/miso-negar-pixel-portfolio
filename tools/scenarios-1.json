@@ -1,0 +1,12 @@
+{
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "tmp": "C:/Users/Asus/AppData/Local/Temp",
+  "outDir": "C:/Users/Asus/AppData/Local/Temp",
+  "scenarios": [
+    {"name": "mobile-home", "url": "http://127.0.0.1:8787/preview/index.html", "width": 390, "height": 844, "mobile": true, "shot": "qa-mobile-home.png"},
+    {"name": "small-home", "url": "http://127.0.0.1:8787/preview/index.html", "width": 360, "height": 780, "mobile": true, "shot": "qa-small-home.png"},
+    {"name": "tablet-home", "url": "http://127.0.0.1:8787/preview/index.html", "width": 768, "height": 1024, "mobile": true, "shot": "qa-tablet-home.png"},
+    {"name": "desktop-1440", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900, "shot": "qa-desktop-home.png"},
+    {"name": "laptop-1280", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1280, "height": 800, "shot": "qa-laptop-home.png"}
+  ]
+}

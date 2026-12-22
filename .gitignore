@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies (not used by the theme, kept for safety)
+node_modules/
+vendor/
+
+# Local secrets and environment
+.env
+.env.*
+wp-config.php
+
+# Existing unrelated workspace archives
+N-GALLERY-PREMIUM-PORTFOLIO-v1.2.zip
+reports/

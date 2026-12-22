@@ -1,0 +1,536 @@
+{
+ "photos": [
+  {
+   "id": "quiet-light",
+   "kind": "photo",
+   "order": 1,
+   "title": {
+    "en": "Quiet Light",
+    "fa": "نور آرام"
+   },
+   "cat": "portrait",
+   "client": "Oriel Skin",
+   "year": 2026,
+   "place": {
+    "en": "Tehran",
+    "fa": "تهران"
+   },
+   "image": "assets/img/photos/quiet-light.webp",
+   "thumb": "assets/img/photos/quiet-light.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "northbound",
+   "kind": "photo",
+   "order": 2,
+   "title": {
+    "en": "Northbound",
+    "fa": "به سوی شمال"
+   },
+   "cat": "fashion",
+   "client": "Vane Studio",
+   "year": 2026,
+   "place": {
+    "en": "Rotterdam",
+    "fa": "روتردام"
+   },
+   "image": "assets/img/photos/northbound.webp",
+   "thumb": "assets/img/photos/northbound.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "concrete-ascent",
+   "kind": "photo",
+   "order": 3,
+   "title": {
+    "en": "Concrete Ascent",
+    "fa": "صعود بتنی"
+   },
+   "cat": "architecture",
+   "client": "Fold Quarterly",
+   "year": 2026,
+   "place": {
+    "en": "Lisbon",
+    "fa": "لیسبون"
+   },
+   "image": "assets/img/photos/concrete-ascent.webp",
+   "thumb": "assets/img/photos/concrete-ascent.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "tidal-field",
+   "kind": "photo",
+   "order": 4,
+   "title": {
+    "en": "Tidal Field",
+    "fa": "میدان جزر"
+   },
+   "cat": "landscape",
+   "client": "Tidewater Museum",
+   "year": 2025,
+   "place": {
+    "en": "Cornwall",
+    "fa": "کورنوال"
+   },
+   "image": "assets/img/photos/tidal-field.webp",
+   "thumb": "assets/img/photos/tidal-field.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "three-vessels",
+   "kind": "photo",
+   "order": 5,
+   "title": {
+    "en": "Three Vessels",
+    "fa": "سه ظرف"
+   },
+   "cat": "still-life",
+   "client": "Atelier Dune",
+   "year": 2026,
+   "place": {
+    "en": "Studio",
+    "fa": "استودیو"
+   },
+   "image": "assets/img/photos/three-vessels.webp",
+   "thumb": "assets/img/photos/three-vessels.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "amber-bottle",
+   "kind": "photo",
+   "order": 6,
+   "title": {
+    "en": "Amber Bottle",
+    "fa": "بطری کهربایی"
+   },
+   "cat": "product",
+   "client": "Oriel Skin",
+   "year": 2026,
+   "place": {
+    "en": "Tehran",
+    "fa": "تهران"
+   },
+   "image": "assets/img/photos/amber-bottle.webp",
+   "thumb": "assets/img/photos/amber-bottle.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "the-working-table",
+   "kind": "photo",
+   "order": 7,
+   "title": {
+    "en": "The Working Table",
+    "fa": "میز کار"
+   },
+   "cat": "creative-direction",
+   "client": "Northline Journal",
+   "year": 2025,
+   "place": {
+    "en": "Copenhagen",
+    "fa": "کپنهاگ"
+   },
+   "image": "assets/img/photos/the-working-table.webp",
+   "thumb": "assets/img/photos/the-working-table.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "wet-acetate",
+   "kind": "photo",
+   "order": 8,
+   "title": {
+    "en": "Wet Acetate",
+    "fa": "استات مرطوب"
+   },
+   "cat": "commercial",
+   "client": "Kestrel Eyewear",
+   "year": 2026,
+   "place": {
+    "en": "Milan",
+    "fa": "میلان"
+   },
+   "image": "assets/img/photos/wet-acetate.webp",
+   "thumb": "assets/img/photos/wet-acetate.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "dune-double",
+   "kind": "photo",
+   "order": 9,
+   "title": {
+    "en": "Dune Double",
+    "fa": "دوبل تپه"
+   },
+   "cat": "artistic",
+   "client": "Self-initiated",
+   "year": 2025,
+   "place": {
+    "en": "Wadi Rum",
+    "fa": "وادی رم"
+   },
+   "image": "assets/img/photos/dune-double.webp",
+   "thumb": "assets/img/photos/dune-double.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "low-key-study",
+   "kind": "photo",
+   "order": 10,
+   "title": {
+    "en": "Low Key Study",
+    "fa": "مطالعه کم‌نور"
+   },
+   "cat": "portrait",
+   "client": "Barlow & Finch",
+   "year": 2025,
+   "place": {
+    "en": "London",
+    "fa": "لندن"
+   },
+   "image": "assets/img/photos/low-key-study.webp",
+   "thumb": "assets/img/photos/low-key-study.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "scarlet-movement",
+   "kind": "photo",
+   "order": 11,
+   "title": {
+    "en": "Scarlet Movement",
+    "fa": "حرکت سرخ"
+   },
+   "cat": "fashion",
+   "client": "Ravel Editions",
+   "year": 2026,
+   "place": {
+    "en": "Paris",
+    "fa": "پاریس"
+   },
+   "image": "assets/img/photos/scarlet-movement.webp",
+   "thumb": "assets/img/photos/scarlet-movement.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "white-geometry",
+   "kind": "photo",
+   "order": 12,
+   "title": {
+    "en": "White Geometry",
+    "fa": "هندسه سفید"
+   },
+   "cat": "architecture",
+   "client": "Sten & Co",
+   "year": 2025,
+   "place": {
+    "en": "Barcelona",
+    "fa": "بارسلونا"
+   },
+   "image": "assets/img/photos/white-geometry.webp",
+   "thumb": "assets/img/photos/white-geometry.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "fog-layer",
+   "kind": "photo",
+   "order": 13,
+   "title": {
+    "en": "Fog Layer",
+    "fa": "لایه مه"
+   },
+   "cat": "landscape",
+   "client": "Fieldbook Magazine",
+   "year": 2024,
+   "place": {
+    "en": "Harz",
+    "fa": "هارتس"
+   },
+   "image": "assets/img/photos/fog-layer.webp",
+   "thumb": "assets/img/photos/fog-layer.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "break-and-pear",
+   "kind": "photo",
+   "order": 14,
+   "title": {
+    "en": "Break and Pear",
+    "fa": "شکستن و گلابی"
+   },
+   "cat": "still-life",
+   "client": "Kettle Hardware",
+   "year": 2025,
+   "place": {
+    "en": "Studio",
+    "fa": "استودیو"
+   },
+   "image": "assets/img/photos/break-and-pear.webp",
+   "thumb": "assets/img/photos/break-and-pear.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "brass-and-hide",
+   "kind": "photo",
+   "order": 15,
+   "title": {
+    "en": "Brass and Hide",
+    "fa": "برنج و چرم"
+   },
+   "cat": "product",
+   "client": "Northway Luggage",
+   "year": 2026,
+   "place": {
+    "en": "Florence",
+    "fa": "فلورانس"
+   },
+   "image": "assets/img/photos/brass-and-hide.webp",
+   "thumb": "assets/img/photos/brass-and-hide.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "silver-horizon",
+   "kind": "photo",
+   "order": 16,
+   "title": {
+    "en": "Silver Horizon",
+    "fa": "افق نقره‌ای"
+   },
+   "cat": "fine-art",
+   "client": "Tidewater Museum",
+   "year": 2024,
+   "place": {
+    "en": "Cornwall",
+    "fa": "کورنوال"
+   },
+   "image": "assets/img/photos/silver-horizon.webp",
+   "thumb": "assets/img/photos/silver-horizon.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "dappled",
+   "kind": "photo",
+   "order": 17,
+   "title": {
+    "en": "Dappled",
+    "fa": "سایه‌روشن"
+   },
+   "cat": "portrait",
+   "client": "Linden Health",
+   "year": 2026,
+   "place": {
+    "en": "Tehran",
+    "fa": "تهران"
+   },
+   "image": "assets/img/photos/dappled.webp",
+   "thumb": "assets/img/photos/dappled.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "tulle-backlit",
+   "kind": "photo",
+   "order": 18,
+   "title": {
+    "en": "Tulle Backlit",
+    "fa": "تور پشت‌نور"
+   },
+   "cat": "fashion",
+   "client": "Oriental Silk",
+   "year": 2025,
+   "place": {
+    "en": "Paris",
+    "fa": "پاریس"
+   },
+   "image": "assets/img/photos/tulle-backlit.webp",
+   "thumb": "assets/img/photos/tulle-backlit.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "levitation",
+   "kind": "photo",
+   "order": 19,
+   "title": {
+    "en": "Levitation",
+    "fa": "شناوری"
+   },
+   "cat": "commercial",
+   "client": "Array Athletics",
+   "year": 2026,
+   "place": {
+    "en": "Amsterdam",
+    "fa": "آمستردام"
+   },
+   "image": "assets/img/photos/levitation.webp",
+   "thumb": "assets/img/photos/levitation.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "dune-ridges",
+   "kind": "photo",
+   "order": 20,
+   "title": {
+    "en": "Dune Ridges",
+    "fa": "یال‌های تپه"
+   },
+   "cat": "landscape",
+   "client": "Fieldbook Magazine",
+   "year": 2026,
+   "place": {
+    "en": "Wadi Rum",
+    "fa": "وادی رم"
+   },
+   "image": "assets/img/photos/dune-ridges.webp",
+   "thumb": "assets/img/photos/dune-ridges.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "light-shaft",
+   "kind": "photo",
+   "order": 21,
+   "title": {
+    "en": "Light Shaft",
+    "fa": "تیغه نور"
+   },
+   "cat": "architecture",
+   "client": "Galerie Nord",
+   "year": 2025,
+   "place": {
+    "en": "Oslo",
+    "fa": "اسلو"
+   },
+   "image": "assets/img/photos/light-shaft.webp",
+   "thumb": "assets/img/photos/light-shaft.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "single-stem",
+   "kind": "photo",
+   "order": 22,
+   "title": {
+    "en": "Single Stem",
+    "fa": "تک ساقه"
+   },
+   "cat": "still-life",
+   "client": "Oriel Skin",
+   "year": 2024,
+   "place": {
+    "en": "Studio",
+    "fa": "استودیو"
+   },
+   "image": "assets/img/photos/single-stem.webp",
+   "thumb": "assets/img/photos/single-stem.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "corridor-walk",
+   "kind": "photo",
+   "order": 23,
+   "title": {
+    "en": "Corridor Walk",
+    "fa": "راهرو"
+   },
+   "cat": "creative-direction",
+   "client": "Maren Textiles",
+   "year": 2026,
+   "place": {
+    "en": "Milan",
+    "fa": "میلان"
+   },
+   "image": "assets/img/photos/corridor-walk.webp",
+   "thumb": "assets/img/photos/corridor-walk.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "hand-trails",
+   "kind": "photo",
+   "order": 24,
+   "title": {
+    "en": "Hand Trails",
+    "fa": "رد دست‌ها"
+   },
+   "cat": "fine-art",
+   "client": "Self-initiated",
+   "year": 2024,
+   "place": {
+    "en": "London",
+    "fa": "لندن"
+   },
+   "image": "assets/img/photos/hand-trails.webp",
+   "thumb": "assets/img/photos/hand-trails.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "first-light",
+   "kind": "photo",
+   "order": 25,
+   "title": {
+    "en": "First Light",
+    "fa": "نخستین نور"
+   },
+   "cat": "portrait",
+   "client": "Ridgeline Outfitters",
+   "year": 2026,
+   "place": {
+    "en": "Bandar Abbas",
+    "fa": "بندرعباس"
+   },
+   "image": "assets/img/photos/first-light.webp",
+   "thumb": "assets/img/photos/first-light.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "plaster-and-iron",
+   "kind": "photo",
+   "order": 26,
+   "title": {
+    "en": "Plaster and Iron",
+    "fa": "گچ و آهن"
+   },
+   "cat": "artistic",
+   "client": "Self-initiated",
+   "year": 2025,
+   "place": {
+    "en": "Yazd",
+    "fa": "یزد"
+   },
+   "image": "assets/img/photos/plaster-and-iron.webp",
+   "thumb": "assets/img/photos/plaster-and-iron.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "steel-time",
+   "kind": "photo",
+   "order": 27,
+   "title": {
+    "en": "Steel Time",
+    "fa": "زمان فولادی"
+   },
+   "cat": "product",
+   "client": "Kestrel Motor Co.",
+   "year": 2026,
+   "place": {
+    "en": "Geneva",
+    "fa": "ژنو"
+   },
+   "image": "assets/img/photos/steel-time.webp",
+   "thumb": "assets/img/photos/steel-time.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  },
+  {
+   "id": "salt-flat",
+   "kind": "photo",
+   "order": 28,
+   "title": {
+    "en": "Salt Flat",
+    "fa": "شوره‌زار"
+   },
+   "cat": "landscape",
+   "client": "Fieldbook Magazine",
+   "year": 2026,
+   "place": {
+    "en": "Dasht-e Kavir",
+    "fa": "دشت کویر"
+   },
+   "image": "assets/img/photos/salt-flat.webp",
+   "thumb": "assets/img/photos/salt-flat.webp",
+   "link": "https://negarportfolio.ir/gallery/"
+  }
+ ]
+}

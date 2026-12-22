@@ -1,0 +1,26 @@
+/*
+Theme Name: Miso — Negar Pixel Portfolio
+Theme URI: https://github.com/zahednegar-hub/miso-negar-pixel-portfolio
+Author: Negar Zahed
+Author URI: https://negarportfolio.ir/
+Description: Miso is an interactive pixel-art room and portfolio experience for Negar Zahed (UI/UX designer, web designer, frontend developer and visual artist). It includes a retro pixel OS with 13 apps, a real photography gallery, a bilingual English/Persian interface, original synthesized sound effects and the MISO STUDIO admin panel with Color Studio, Room Editor, Portfolio Manager, Gallery Manager, Sound Studio, Typography, SEO and Backup.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: miso
+Tags: portfolio, one-column, custom-colors, custom-menu, featured-images, translation-ready, rtl-language-support
+*/
+
+/* The front-end experience is styled in assets/css/miso.css and assets/css/miso-ui.css.
+   This file holds the theme header and styles for the WordPress fallback pages (blog, pages, 404). */
+.miso-fallback{max-width:820px;margin:0 auto;padding:48px 20px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b1a4a;background:#efe9ff;min-height:100vh}
+.miso-fallback a{color:#b3186f}
+.miso-fallback header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #2b1a4a;padding-bottom:14px;margin-bottom:28px}
+.miso-fallback .logo{font-weight:800;letter-spacing:.12em;text-decoration:none;color:#2b1a4a;font-size:20px}
+.miso-fallback h1{font-size:32px;line-height:1.2;margin:0 0 16px}
+.miso-fallback article{border:2px solid #2b1a4a;background:#fff8e8;padding:20px;margin:0 0 18px;box-shadow:4px 4px 0 #2b1a4a}
+.miso-fallback .btn{display:inline-block;background:#fff8e8;border:2px solid #2b1a4a;box-shadow:3px 3px 0 #2b1a4a;padding:8px 14px;text-decoration:none;color:#2b1a4a;font-weight:700;margin:4px 6px 4px 0}
+.miso-fallback img{max-width:100%;height:auto}

@@ -1,0 +1,200 @@
+{
+  "projects": [
+    {
+      "id": "venture-compass", "kind": "project", "order": 1, "year": "2025 – Now", "draft": false,
+      "title": {"en": "Venture Compass", "fa": "ونچرکامپس"},
+      "category": {"en": "Interactive Digital Product / Startup Ecosystem Platform", "fa": "محصول دیجیتال تعاملی / پلتفرم اکوسیستم استارتاپی"},
+      "statusKey": "ongoing",
+      "status": {"en": "Ongoing · In development", "fa": "در حال توسعه"},
+      "overview": {"en": "A Persian-language platform that connects startups with investors, expertise, education and community through a compass metaphor: four bearings act as the main navigation — N · Fundraising, E · Services, S · Academy, W · Community. A 3D compass hero and directional section indexing carry the metaphor from the first screen to the last.", "fa": "پلتفرمی فارسی‌زبان که استارتاپ‌ها را از طریق استعاره قطب‌نما به سرمایه‌گذار، خدمات، آموزش و جامعه متصل می‌کند: چهار جهت، ناوبری اصلی هستند — شمال · جذب سرمایه، شرق · خدمات، جنوب · آکادمی، غرب · کامیونیتی. قطب‌نمای سه‌بعدی و بخش‌بندی جهت‌دار، استعاره را از اولین صفحه تا آخر می‌برند."},
+      "role": {"en": "UI/UX Design · Interaction Design · Frontend Development", "fa": "طراحی UI/UX · طراحی تعامل · توسعه فرانت‌اند"},
+      "process": {"en": "Information architecture and user journeys for two tracks (startup, investor), a four-bearing navigation model, visual and motion direction, and a restrained navy-and-gold design system carried into a responsive RTL front-end.", "fa": "معماری اطلاعات و مسیر کاربر برای دو مسیر (استارتاپ، سرمایه‌گذار)، مدل ناوبری چهارجهته، هدایت بصری و حرکتی، و سیستم طراحی سرمه‌ای و طلایی در فرانت‌اند واکنش‌گرای راست‌به‌چپ."},
+      "tech": ["HTML", "CSS", "JavaScript", "Three.js", "Persian RTL UI"],
+      "features": [
+        {"en": "3D compass hero with four bearings", "fa": "قطب‌نمای سه‌بعدی با چهار جهت"},
+        {"en": "Startup & investor tracks with step forms", "fa": "مسیر استارتاپ و سرمایه‌گذار با فرم مرحله‌ای"},
+        {"en": "Services, Academy and community sections", "fa": "بخش‌های خدمات، آکادمی و کامیونیتی"},
+        {"en": "Tracking code for following a request", "fa": "کد پیگیری برای دنبال کردن درخواست"}
+      ],
+      "image": "", "accent": "#1c2b52",
+      "links": [{"label": {"en": "View Project", "fa": "مشاهده پروژه"}, "url": "https://negarportfolio.ir/venture-compass/"}]
+    },
+    {
+      "id": "amirali-majidi", "kind": "project", "order": 2, "year": "2025", "draft": false,
+      "title": {"en": "Amirali Majidi", "fa": "امیرعلی مجیدی"},
+      "category": {"en": "Personal Branding & Portfolio Website", "fa": "برند شخصی و وب‌سایت پورتفولیو"},
+      "statusKey": "live",
+      "status": {"en": "Completed · Live", "fa": "تکمیل‌شده · منتشرشده"},
+      "overview": {"en": "A personal brand and portfolio website for a business development strategist working across innovation, startups and ecosystem growth. The challenge was turning a layered career — expertise, AI, career history, education, work, articles and projects — into one clear, navigable story.", "fa": "وب‌سایت برند شخصی و پورتفولیو برای استراتژیست توسعه کسب‌وکار در حوزه نوآوری، استارتاپ و رشد اکوسیستم. چالش، تبدیل یک مسیر حرفه‌ای چندلایه — تخصص، هوش مصنوعی، سابقه کاری، تحصیلات، آثار، مقالات و پروژه‌ها — به یک روایت روشن و قابل پیمایش بود."},
+      "role": {"en": "UI/UX Design · Web Design · Frontend Development", "fa": "طراحی UI/UX · طراحی وب · توسعه فرانت‌اند"},
+      "process": {"en": "Information architecture, visual hierarchy, personal branding and content structure. The hero places the portrait at the centre of an orbit of focus areas; a dark warm palette with editorial serif accents sets the tone, carried through to a dedicated 390px mobile build.", "fa": "معماری اطلاعات، سلسله‌مراتب بصری، برند شخصی و ساختار محتوا. در هیرو، پرتره در مرکز مداری از حوزه‌های تخصص قرار دارد؛ پالت تیره گرم با لهجه‌های سرمقاله‌ای، لحن را می‌سازد و تا نسخه اختصاصی ۳۹۰ پیکسل موبایل ادامه دارد."},
+      "tech": ["HTML", "CSS", "JavaScript", "Responsive Design"],
+      "features": [
+        {"en": "Portrait orbit hero", "fa": "هیرو با مدار پرتره"},
+        {"en": "Career, education, articles and project sections", "fa": "بخش‌های سابقه، تحصیلات، مقالات و پروژه‌ها"},
+        {"en": "Dedicated 390px mobile layout", "fa": "چیدمان اختصاصی موبایل ۳۹۰ پیکسل"}
+      ],
+      "image": "assets/img/projects/amirali-majidi-desktop.jpg", "accent": "#2a1c16",
+      "links": [{"label": {"en": "View Live Project", "fa": "مشاهده سایت"}, "url": "https://amiralimajidi.ir/"}]
+    },
+    {
+      "id": "n-gallery", "kind": "project", "order": 3, "year": "2025 – 2026", "draft": false,
+      "title": {"en": "N GALLERY", "fa": "گالری N"},
+      "category": {"en": "Interactive Photography Portfolio", "fa": "پورتفولیوی تعاملی عکاسی"},
+      "statusKey": "live",
+      "status": {"en": "Completed · Live", "fa": "تکمیل‌شده · منتشرشده"},
+      "overview": {"en": "An interactive photography portfolio with a 3D gallery space. Visitors move through the space and open frames to examine each photograph. A PHP and MySQL back office manages projects, categories and media, and the whole experience is available in Persian and English.", "fa": "پورتفولیوی تعاملی عکاسی با فضای گالری سه‌بعدی. بازدیدکننده در فضا حرکت می‌کند و قاب‌ها را برای بررسی هر عکس باز می‌کند. پنل مدیریت با PHP و MySQL پروژه‌ها، دسته‌بندی‌ها و رسانه‌ها را مدیریت می‌کند و کل تجربه به فارسی و انگلیسی است."},
+      "role": {"en": "UI/UX Design · Interaction Design · Web Development", "fa": "طراحی UI/UX · طراحی تعامل · توسعه وب"},
+      "process": {"en": "Spatial interaction design for the gallery, a bilingual content model, a custom PHP/MySQL admin panel, and careful image optimization for smooth transitions.", "fa": "طراحی تعامل فضایی برای گالری، مدل محتوای دوزبانه، پنل مدیریت اختصاصی PHP/MySQL و بهینه‌سازی دقیق تصاویر برای انتقال نرم."},
+      "tech": ["WebGL", "Vanilla JavaScript", "PHP", "MySQL"],
+      "features": [
+        {"en": "3D gallery navigation", "fa": "ناوبری گالری سه‌بعدی"},
+        {"en": "Category filtering and project pages", "fa": "فیلتر دسته‌بندی و صفحه پروژه"},
+        {"en": "Admin panel for works and media", "fa": "پنل مدیریت آثار و رسانه"},
+        {"en": "Persian and English interface", "fa": "رابط فارسی و انگلیسی"}
+      ],
+      "image": "assets/img/projects/n-gallery-desktop.jpg", "accent": "#1c1a18",
+      "links": [
+        {"label": {"en": "Visit N GALLERY", "fa": "بازدید گالری N"}, "url": "https://negarportfolio.ir/gallery/"},
+        {"label": {"en": "Full Photography Gallery", "fa": "گالری کامل عکاسی"}, "url": "#os/photography"}
+      ]
+    },
+    {
+      "id": "atelier-modelworks", "kind": "project", "order": 4, "year": "2025", "draft": false,
+      "title": {"en": "Atelier Modelworks", "fa": "آتلیه مدل‌سازی"},
+      "category": {"en": "Interactive Architectural Modelmaking Experience", "fa": "تجربه تعاملی مدل‌سازی معماری"},
+      "statusKey": "live",
+      "status": {"en": "Completed · Live", "fa": "تکمیل‌شده · منتشرشده"},
+      "overview": {"en": "A website for an architectural model-making studio, organized like a set of drawing sheets. The hero is a live 3D model: visitors rotate it, open numbered parts to read their materials, switch between plan, section and exploded views, and drag the sun across a Tehran day to watch the light move.", "fa": "وب‌سایت یک استودیوی مدل‌سازی معماری، سازمان‌یافته مثل مجموعه‌ای از برگه‌های نقشه. هیرو یک مدل سه‌بعدی زنده است: بازدیدکننده آن را می‌چرخاند، بخش‌های شماره‌دار را برای خواندن متریال باز می‌کند، بین نمای پلان، برش و انفجاری جابه‌جا می‌شود و خورشید را در یک روز تهران می‌کشد تا حرکت نور را ببیند."},
+      "role": {"en": "UI/UX Design · Interaction Design · Web Development", "fa": "طراحی UI/UX · طراحی تعامل · توسعه وب"},
+      "process": {"en": "Drawing-sheet information system, interactive 3D viewer, bilingual RTL/LTR interface and a content management panel.", "fa": "سیستم اطلاعاتی برگه نقشه، نمایشگر تعاملی سه‌بعدی، رابط دوزبانه راست‌به‌چپ و چپ‌به‌راست و پنل مدیریت محتوا."},
+      "tech": ["HTML", "CSS", "JavaScript", "Three.js", "PHP", "MySQL"],
+      "features": [
+        {"en": "Rotate and inspect the 3D model", "fa": "چرخش و بررسی مدل سه‌بعدی"},
+        {"en": "Numbered parts with material notes", "fa": "بخش‌های شماره‌دار با توضیح متریال"},
+        {"en": "Plan, section and exploded views", "fa": "نمای پلان، برش و انفجاری"},
+        {"en": "Sun path control for a Tehran day", "fa": "کنترل مسیر خورشید در یک روز تهران"}
+      ],
+      "image": "assets/img/projects/atelier-modelworks-desktop.jpg", "accent": "#3b3327",
+      "links": [
+        {"label": {"en": "View Live Project", "fa": "مشاهده سایت"}, "url": "https://negarportfolio.ir/engineering/"},
+        {"label": {"en": "Read Case Study", "fa": "خواندن مطالعه موردی"}, "url": "https://negarportfolio.ir/atelier-modelworks/"}
+      ]
+    },
+    {
+      "id": "negar-archive", "kind": "project", "order": 5, "year": "2025", "draft": false,
+      "title": {"en": "Negar Archive", "fa": "آرشیو نگار"},
+      "category": {"en": "Personal Creative Archive", "fa": "آرشیو خلاق شخصی"},
+      "statusKey": "personal",
+      "status": {"en": "Personal Project · React", "fa": "پروژه شخصی · React"},
+      "overview": {"en": "A personal website built with React, laid out as a collage of the things I keep coming back to — comfort movies, songs, books and small everyday objects. Designed and built end to end, it is a space to design purely for myself, outside client constraints.", "fa": "وب‌سایت شخصی ساخته‌شده با React، با چیدمانی مثل کلاژی از چیزهایی که همیشه به آن‌ها برمی‌گردم — فیلم‌های دلخواه، آهنگ‌ها، کتاب‌ها و اشیای کوچک روزمره. طراحی و ساخت کامل توسط خودم؛ فضایی برای طراحی آزاد و بیرون از محدودیت‌های کارفرما."},
+      "role": {"en": "UI/UX Design · Interaction Design · Frontend Development", "fa": "طراحی UI/UX · طراحی تعامل · توسعه فرانت‌اند"},
+      "process": {"en": "Self-initiated exploration of collage layouts, playful motion and React component structure.", "fa": "کاوش شخصی در چیدمان کلاژی، حرکت بازیگوش و ساختار مؤلفه‌ای React."},
+      "tech": ["React", "HTML", "CSS", "JavaScript"],
+      "features": [
+        {"en": "Collage-driven layout", "fa": "چیدمان کلاژی"},
+        {"en": "Comfort movies, songs and books", "fa": "فیلم‌ها، آهنگ‌ها و کتاب‌های دلخواه"},
+        {"en": "Built end to end in React", "fa": "ساخته‌شده سرتاسری با React"}
+      ],
+      "image": "", "accent": "#6b3f52",
+      "links": []
+    },
+    {
+      "id": "o2life", "kind": "project", "order": 6, "year": "2025", "draft": false,
+      "title": {"en": "O2Life", "fa": "O2Life"},
+      "category": {"en": "UI/UX Design — Interactive App Concept", "fa": "طراحی UI/UX — کانسپت اپلیکیشن تعاملی"},
+      "statusKey": "concept",
+      "status": {"en": "Concept · Interactive Prototype", "fa": "کانسپت · پروتوتایپ تعاملی"},
+      "overview": {"en": "A concept app that supports people who are quitting smoking, designed around motion that carries meaning rather than decoration. A glowing circle expands and contracts to pace slow breathing, and a cigarette shortens as the page is scrolled, visualizing what the body recovers minute by minute after the last cigarette.", "fa": "اپلیکیشن کانسپت برای همراهی افراد در ترک سیگار، طراحی‌شده حول حرکتی که معنا دارد نه تزئین. دایره‌ای درخشان برای تنظیم تنفس آرام باز و بسته می‌شود و با اسکرول صفحه، سیگار کوتاه می‌شود تا بازیابی بدن را دقیقه‌به‌دقیقه پس از آخرین سیگار نشان دهد."},
+      "role": {"en": "UI/UX Design · Interaction Design", "fa": "طراحی UI/UX · طراحی تعامل"},
+      "process": {"en": "Concepting, user flow, motion studies and an interactive landing prototype built to test the idea.", "fa": "کانسپت‌سازی، مسیر کاربر، مطالعه حرکت و پروتوتایپ لندینگ تعاملی برای آزمودن ایده."},
+      "tech": ["Figma", "HTML", "CSS", "JavaScript"],
+      "features": [
+        {"en": "Breathing circle guide", "fa": "دایره راهنمای تنفس"},
+        {"en": "Scroll-driven cigarette visual", "fa": "نمای سیگار وابسته به اسکرول"},
+        {"en": "Recovery timeline", "fa": "خط زمانی بازیابی بدن"}
+      ],
+      "image": "assets/img/projects/o2life.jpg", "accent": "#25384f",
+      "links": [{"label": {"en": "View Live Concept", "fa": "مشاهده کانسپت"}, "url": "https://negarportfolio.ir/Olife/landing.html"}]
+    },
+    {
+      "id": "pink-venom", "kind": "project", "order": 7, "year": "2025", "draft": false,
+      "title": {"en": "Pink Venom AI Hub", "fa": "مرکز هوش مصنوعی Pink Venom"},
+      "category": {"en": "AI Product Concept — Dashboard, Chat, AI Tools & Onboarding", "fa": "کانسپت محصول هوش مصنوعی — داشبورد، چت، ابزارها و آنبوردینگ"},
+      "statusKey": "concept",
+      "status": {"en": "Concept · UI/UX Design", "fa": "کانسپت · طراحی UI/UX"},
+      "overview": {"en": "A concept hub for AI tools — agents, chat, model settings, automation and billing — built around a deliberate pink-and-black identity. The palette is a metaphor: AI can look striking and inviting, like a scorpion's color, but once it is let in there is no undoing its effect.", "fa": "مرکز کانسپت ابزارهای هوش مصنوعی — ایجنت‌ها، چت، تنظیمات مدل، اتوماسیون و صورت‌حساب — با هویتی عامدانه صورتی و مشکی. پالت یک استعاره است: هوش مصنوعی می‌تواند چشمگیر و دعوت‌کننده باشد، مثل رنگ عقرب، اما وقتی وارد شد اثرش برنمی‌گردد."},
+      "role": {"en": "UI/UX Design · Product Concept", "fa": "طراحی UI/UX · کانسپت محصول"},
+      "process": {"en": "The full interface was designed and structured as a Persian dashboard, chat and onboarding flow.", "fa": "کل رابط به صورت داشبورد، چت و مسیر آنبوردینگ فارسی طراحی و ساختاردهی شد."},
+      "tech": ["Figma", "UI/UX Design", "Interaction Design"],
+      "features": [
+        {"en": "Dashboard for agents and usage", "fa": "داشبورد ایجنت‌ها و مصرف"},
+        {"en": "Chat interface", "fa": "رابط گفت‌وگو"},
+        {"en": "Model settings and automation", "fa": "تنظیمات مدل و اتوماسیون"},
+        {"en": "Onboarding screens", "fa": "صفحات آنبوردینگ"}
+      ],
+      "image": "assets/img/projects/pink-venom.jpg", "accent": "#f0178f",
+      "links": [{"label": {"en": "View Live Concept", "fa": "مشاهده کانسپت"}, "url": "https://negarportfolio.ir/pink-venom/"}]
+    },
+    {
+      "id": "uiux-explorations", "kind": "project", "order": 8, "year": "2025", "draft": false,
+      "title": {"en": "UI/UX Explorations", "fa": "کاوش‌های UI/UX"},
+      "category": {"en": "Figma-based Interface Design & Interaction Explorations", "fa": "طراحی رابط و کاوش تعامل در فیگما"},
+      "statusKey": "concept",
+      "status": {"en": "Design Explorations · Figma", "fa": "کاوش طراحی · فیگما"},
+      "overview": {"en": "A set of interface explorations designed in Figma — screens, flows and micro-interactions worked through at the design stage, not yet built in code.", "fa": "مجموعه‌ای از کاوش‌های رابط طراحی‌شده در فیگما — صفحات، جریان‌ها و ریزتعامل‌ها که در مرحله طراحی بررسی شده‌اند و هنوز به کد تبدیل نشده‌اند."},
+      "role": {"en": "UI/UX Design · Interaction Design", "fa": "طراحی UI/UX · طراحی تعامل"},
+      "process": {"en": "Rapid exploration of layouts, component states and flows in Figma prototypes.", "fa": "کاوش سریع چیدمان‌ها، وضعیت مؤلفه‌ها و جریان‌ها در پروتوتایپ‌های فیگما."},
+      "tech": ["Figma", "Prototyping", "Design Systems"],
+      "features": [
+        {"en": "Screens, flows and micro-interactions", "fa": "صفحات، جریان‌ها و ریزتعامل‌ها"},
+        {"en": "Figma prototypes", "fa": "پروتوتایپ‌های فیگما"}
+      ],
+      "image": "assets/img/projects/uiux-explorations.jpg", "accent": "#4a3f6b",
+      "links": [{"label": {"en": "View Prototype on Figma", "fa": "مشاهده پروتوتایپ در فیگما"}, "url": "https://www.figma.com/proto/otOIWpxi2qunoeKYTlUZG3/my-projects?node-id=1-1298&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=154%3A355"}]
+    },
+    {
+      "id": "coffee-saas", "kind": "project", "order": 9, "year": "2025", "draft": true,
+      "title": {"en": "COFFEE SaaS / Cafe Raees", "fa": "کافه SaaS / کافه رئیس"},
+      "category": {"en": "Cafe Menu & Management Software", "fa": "نرم‌افزار مدیریت و منوی کافه"},
+      "statusKey": "draft",
+      "status": {"en": "Draft · Not public", "fa": "پیش‌نویس · غیرعمومی"},
+      "overview": {"en": "A software and digital experience for managing and presenting a cafe menu with a custom interface and admin dashboard. Details stay private until release information and public display permission are confirmed.", "fa": "پروژه نرم‌افزاری و تجربه دیجیتال برای مدیریت و نمایش منوی کافه با رابط اختصاصی و داشبورد مدیریتی. جزئیات تا زمان تأیید اطلاعات انتشار و اجازه نمایش عمومی خصوصی می‌ماند."},
+      "role": {"en": "UI/UX Design · Product Design", "fa": "طراحی UI/UX · طراحی محصول"},
+      "process": {"en": "Private draft — case study pending permission.", "fa": "پیش‌نویس خصوصی — مطالعه موردی در انتظار اجازه انتشار."},
+      "tech": [], "features": [],
+      "image": "", "accent": "#6b4a3a", "links": []
+    }
+  ],
+  "graphics": [
+    {
+      "id": "pink-venom-identity", "kind": "graphic", "order": 1,
+      "title": {"en": "Pink Venom — Visual Identity", "fa": "Pink Venom — هویت بصری"},
+      "category": {"en": "Visual Identity · Digital Art", "fa": "هویت بصری · هنر دیجیتال"},
+      "desc": {"en": "A bold pink-and-black product identity for an AI tools hub, carried through dashboard, chat and onboarding screens.", "fa": "هویت بصری جسورانه صورتی و مشکی برای یک مرکز ابزار هوش مصنوعی، در داشبورد، چت و آنبوردینگ."},
+      "image": "assets/img/projects/pink-venom.jpg", "link": "https://negarportfolio.ir/pink-venom/"
+    },
+    {
+      "id": "o2life-visual", "kind": "graphic", "order": 2,
+      "title": {"en": "O2Life — Motion & Visual System", "fa": "O2Life — سیستم حرکت و بصری"},
+      "category": {"en": "Digital Art · Editorial", "fa": "هنر دیجیتال · سرمقاله"},
+      "desc": {"en": "A calm visual system about breathing and recovery, where motion explains progress rather than decorating it.", "fa": "سیستم بصری آرام درباره تنفس و بازیابی، که در آن حرکت پیشرفت را توضیح می‌دهد نه تزئین."},
+      "image": "assets/img/projects/o2life.jpg", "link": "https://negarportfolio.ir/Olife/landing.html"
+    },
+    {
+      "id": "uiux-explorations-graphic", "kind": "graphic", "order": 3,
+      "title": {"en": "Interface Explorations", "fa": "کاوش‌های رابط"},
+      "category": {"en": "Typography · Layout · UI", "fa": "تایپوگرافی · چیدمان · UI"},
+      "desc": {"en": "A collection of interface layouts and component studies from Figma explorations.", "fa": "مجموعه‌ای از چیدمان‌های رابط و مطالعه مؤلفه‌ها از کاوش‌های فیگما."},
+      "image": "assets/img/projects/uiux-explorations.jpg", "link": "https://www.figma.com/proto/otOIWpxi2qunoeKYTlUZG3/my-projects?node-id=1-1298&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=154%3A355"
+    },
+    {
+      "id": "atelier-sheet-system", "kind": "graphic", "order": 4,
+      "title": {"en": "Atelier Modelworks — Sheet System", "fa": "آتلیه مدل‌سازی — سیستم برگه"},
+      "category": {"en": "Brand Design · Editorial", "fa": "طراحی برند · سرمقاله"},
+      "desc": {"en": "An editorial layout language built like architectural drawing sheets for a model-making studio.", "fa": "زبان چیدمان سرمقاله‌ای به سبک برگه‌های نقشه معماری برای یک استودیوی مدل‌سازی."},
+      "image": "assets/img/projects/atelier-modelworks-desktop.jpg", "link": "https://negarportfolio.ir/atelier-modelworks/"
+    }
+  ],
+  "paintings": []
+}

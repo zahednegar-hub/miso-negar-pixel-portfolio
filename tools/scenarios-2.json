@@ -1,0 +1,64 @@
+{
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "tmp": "C:/Users/Asus/AppData/Local/Temp",
+  "outDir": "C:/Users/Asus/AppData/Local/Temp",
+  "scenarios": [
+    {"name": "computer-boot-os", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900,
+      "actions": [
+        {"click": ".hotspot[data-action=\"computer\"]", "wait": 300, "shot": "qa-boot.png"},
+        {"wait": 2200, "shot": "qa-os-desktop.png"},
+        {"click": "#os-dock [data-dock=\"photography\"]", "wait": 700, "shot": "qa-os-photography.png"},
+        {"click": ".os-win [data-photo]", "wait": 700, "shot": "qa-lightbox.png"},
+        {"key": "Escape", "code": 27, "wait": 400},
+        {"click": ".os-win [data-filter-cat=\"portrait\"]", "wait": 500},
+        {"key": "Escape", "code": 27, "wait": 400}
+      ], "shot": "qa-os-photo-window.png"},
+    {"name": "lamp-night-rain", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900,
+      "actions": [
+        {"click": ".hotspot[data-action=\"lamp\"]", "wait": 500, "shot": "qa-lamp-modal.png"},
+        {"click": "[data-phase-btn=\"night\"]", "wait": 900, "shot": "qa-night-modal.png"},
+        {"click": ".modal [data-close]", "wait": 500},
+        {"click": ".hotspot[data-action=\"window\"]", "wait": 500},
+        {"click": "[data-weather-btn=\"rain\"]", "wait": 900, "shot": "qa-rain-modal.png"},
+        {"click": "[data-act=\"curtain-toggle\"]", "wait": 700},
+        {"click": ".modal [data-close]", "wait": 700, "shot": "qa-night-rain-room.png"}
+      ]},
+    {"name": "library-and-cat", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900,
+      "actions": [
+        {"click": ".hotspot[data-action=\"library\"]", "wait": 500, "shot": "qa-library.png"},
+        {"click": "[data-lib-tab=\"certificates\"]", "wait": 500, "shot": "qa-certificates.png"},
+        {"key": "Escape", "code": 27, "wait": 400},
+        {"click": ".hotspot[data-action=\"cat\"]", "wait": 250},
+        {"click": ".hotspot[data-action=\"cat\"]", "wait": 250},
+        {"click": ".hotspot[data-action=\"cat\"]", "wait": 250},
+        {"click": ".hotspot[data-action=\"cat\"]", "wait": 250},
+        {"click": ".hotspot[data-action=\"cat\"]", "wait": 600, "shot": "qa-cat-secret.png"},
+        {"click": ".hotspot[data-action=\"frame\"]", "wait": 600, "shot": "qa-frame-lightbox.png"},
+        {"key": "Escape", "code": 27, "wait": 300},
+        {"click": ".hotspot[data-action=\"plant\"]", "wait": 400}
+      ]},
+    {"name": "persian", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900,
+      "actions": [
+        {"click": "#lang-btn", "wait": 900, "shot": "qa-fa-home.png"},
+        {"click": "#lang-btn", "wait": 600}
+      ]},
+    {"name": "index-drawer-work", "url": "http://127.0.0.1:8787/preview/index.html", "width": 1440, "height": 900,
+      "actions": [
+        {"click": "[data-act=\"index\"]", "wait": 500, "shot": "qa-index-drawer.png"},
+        {"click": "#drawer [data-i=\"work\"]", "wait": 600},
+        {"click": ".modal [data-project=\"n-gallery\"]", "wait": 700, "shot": "qa-project-modal.png"},
+        {"key": "Escape", "code": 27, "wait": 400}
+      ]},
+    {"name": "mobile-os", "url": "http://127.0.0.1:8787/preview/index.html", "width": 390, "height": 844, "mobile": true,
+      "actions": [
+        {"click": ".hotspot[data-action=\"computer\"]", "wait": 300, "shot": "qa-mobile-boot.png"},
+        {"wait": 2200, "shot": "qa-mobile-os.png"},
+        {"click": "#os-dock [data-dock=\"photography\"]", "wait": 700, "shot": "qa-mobile-os-gallery.png"}
+      ]},
+    {"name": "persian-mobile", "url": "http://127.0.0.1:8787/preview/index.html", "width": 360, "height": 780, "mobile": true,
+      "actions": [
+        {"click": "#lang-btn", "wait": 900, "shot": "qa-fa-mobile.png"},
+        {"click": ".hotspot[data-action=\"library\"]", "wait": 600, "shot": "qa-fa-mobile-library.png"}
+      ]}
+  ]
+}
